@@ -1,8 +1,22 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+/*
+ * Release signing. Values come from keystore.properties (local, git-ignored) or, in CI,
+ * from environment variables. Without them, release builds come out unsigned instead of
+ * silently falling back to the debug key.
+ */
+val keystoreProps = Properties().apply {
+    rootProject.file("keystore.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
+}
+fun signingValue(prop: String, env: String): String? =
+    keystoreProps.getProperty(prop) ?: System.getenv(env)?.takeIf { it.isNotBlank() }
+val releaseStoreFile = signingValue("storeFile", "HOP_KEYSTORE_FILE")
 
 android {
     namespace = "com.forwarder.smswa"
@@ -12,8 +26,19 @@ android {
         applicationId = "com.forwarder.smswa"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "2.1"
+        versionCode = 4
+        versionName = "2.2"
+    }
+
+    signingConfigs {
+        if (releaseStoreFile != null) {
+            create("release") {
+                storeFile = file(releaseStoreFile)
+                storePassword = signingValue("storePassword", "HOP_KEYSTORE_PASSWORD")
+                keyAlias = signingValue("keyAlias", "HOP_KEY_ALIAS")
+                keyPassword = signingValue("keyPassword", "HOP_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
@@ -21,8 +46,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
-            // Signed with the debug key so the release APK installs directly.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 
