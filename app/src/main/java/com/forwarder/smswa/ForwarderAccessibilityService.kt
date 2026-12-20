@@ -31,6 +31,8 @@ class ForwarderAccessibilityService : AccessibilityService() {
     companion object {
         private const val TAG = "SmsToWa"
         private const val TIMEOUT_MS = 15_000L
+        /** If WhatsApp has not come to the front by then, the launch was blocked (e.g. by MIUI). */
+        private const val OPEN_CHECK_MS = 4_000L
         private const val VERIFY_DELAY_MS = 900L
 
         @Volatile
@@ -45,9 +47,20 @@ class ForwarderAccessibilityService : AccessibilityService() {
     /** True when [armed] came from the queue (not from a notification tap). */
     private var armedFromQueue = false
     private var clicked = false
+    private var sawWhatsApp = false
 
     private val unlockReceiver = object : BroadcastReceiver() {
         override fun onReceive(context: Context, intent: Intent) = kick()
+    }
+
+    private val openCheck = Runnable {
+        val msg = armed ?: return@Runnable
+        if (!sawWhatsApp) {
+            Log.w(TAG, "WhatsApp did not open (launch blocked?) for msg ${msg.id}. " +
+                "On MIUI allow 'Display pop-up windows while running in the background'.")
+            Prefs.setLaunchBlocked(this, true)
+            fail(msg)
+        }
     }
 
     private val timeout = Runnable {
@@ -115,7 +128,10 @@ class ForwarderAccessibilityService : AccessibilityService() {
         val next = MessageQueue.peek(this) ?: return
         if (!deviceUnlocked()) {
             // Leave them queued; they go out on unlock. Show one-tap notifications meanwhile.
-            MessageQueue.all(this).forEach { Notifier.showFallback(this, it) }
+            MessageQueue.all(this).forEach {
+                History.update(this, it.id, Status.WAITING_UNLOCK)
+                Notifier.showFallback(this, it)
+            }
             return
         }
         arm(next, fromQueue = true)
@@ -125,10 +141,12 @@ class ForwarderAccessibilityService : AccessibilityService() {
         armed = msg
         armedFromQueue = fromQueue
         clicked = false
+        sawWhatsApp = false
         if (!openChat(msg.text)) {
             fail(msg)
             return
         }
+        handler.postDelayed(openCheck, OPEN_CHECK_MS)
         handler.postDelayed(timeout, TIMEOUT_MS)
     }
 
@@ -145,6 +163,7 @@ class ForwarderAccessibilityService : AccessibilityService() {
         if (clicked) return
         val pkg = Prefs.waPackage(this)
         if (event.packageName?.toString() != pkg) return
+        sawWhatsApp = true
         val root = rootInActiveWindow ?: return
         if (root.packageName?.toString() != pkg) return
 
@@ -157,6 +176,7 @@ class ForwarderAccessibilityService : AccessibilityService() {
         if (send.performAction(AccessibilityNodeInfo.ACTION_CLICK)) {
             clicked = true
             handler.removeCallbacks(timeout)
+            handler.removeCallbacks(openCheck)
             handler.postDelayed({ verifySent(msg) }, VERIFY_DELAY_MS)
         }
     }
@@ -178,15 +198,19 @@ class ForwarderAccessibilityService : AccessibilityService() {
         Log.i(TAG, "Sent msg ${msg.id}")
         MessageQueue.remove(this, msg.id)
         Notifier.cancel(this, msg.id)
+        History.update(this, msg.id, Status.SENT)
+        Prefs.setLaunchBlocked(this, false)
         armed = null
         leaveWhatsApp()
     }
 
     private fun fail(msg: PendingMessage) {
         handler.removeCallbacks(timeout)
+        handler.removeCallbacks(openCheck)
         // Take it out of the auto queue so it is not retried forever; the notification keeps it.
         MessageQueue.remove(this, msg.id)
         Notifier.showFallback(this, msg)
+        History.update(this, msg.id, Status.NEEDS_TAP)
         armed = null
         handler.postDelayed({ processNext() }, 1_000)
     }
