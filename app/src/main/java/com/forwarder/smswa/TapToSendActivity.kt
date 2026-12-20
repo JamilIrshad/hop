@@ -1,0 +1,36 @@
+package com.forwarder.smswa
+
+import android.app.Activity
+import android.os.Bundle
+import android.widget.Toast
+
+/** Invisible activity opened by the fallback notification. */
+class TapToSendActivity : Activity() {
+    companion object {
+        const val EXTRA_ID = "id"
+        const val EXTRA_TEXT = "text"
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val id = intent.getIntExtra(EXTRA_ID, -1)
+        val text = intent.getStringExtra(EXTRA_TEXT)
+        if (id != -1 && text != null) {
+            // Remove it from the auto queue so it is not sent twice.
+            MessageQueue.remove(this, id)
+            Notifier.cancel(this, id)
+            val msg = PendingMessage(id, text)
+            val svc = ForwarderAccessibilityService.instance
+            if (svc != null) {
+                svc.sendFromNotification(msg) // opens WhatsApp and taps Send for you
+            } else {
+                try {
+                    startActivity(WhatsApp.chatIntent(this, text)) // you tap Send
+                } catch (e: Exception) {
+                    Toast.makeText(this, "WhatsApp is not installed", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+        finish()
+    }
+}
