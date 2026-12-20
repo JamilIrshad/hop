@@ -14,7 +14,7 @@ class SmsReceiver : BroadcastReceiver() {
         // A long SMS arrives as several parts: join them per sender.
         parts.groupBy { it.originatingAddress ?: "Unknown" }.forEach { (from, pieces) ->
             val body = pieces.joinToString("") { it.messageBody ?: "" }
-            MessageQueue.add(context, "SMS from $from:\n$body")
+            MessageQueue.add(context, from, body)
         }
         Forwarder.dispatch(context)
     }
@@ -27,7 +27,10 @@ object Forwarder {
         if (svc != null) {
             svc.kick()
         } else {
-            MessageQueue.all(c).forEach { Notifier.showFallback(c, it) }
+            MessageQueue.all(c).forEach {
+                History.update(c, it.id, Status.NEEDS_TAP)
+                Notifier.showFallback(c, it)
+            }
         }
     }
 }

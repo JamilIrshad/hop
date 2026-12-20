@@ -19,6 +19,7 @@ class TapToSendActivity : Activity() {
             // Remove it from the auto queue so it is not sent twice.
             MessageQueue.remove(this, id)
             Notifier.cancel(this, id)
+            History.update(this, id, Status.OPENED)
             val msg = PendingMessage(id, text)
             val svc = ForwarderAccessibilityService.instance
             if (svc != null) {

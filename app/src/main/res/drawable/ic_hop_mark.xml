@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The logo's hop, cropped tight for use next to the wordmark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="20dp"
+    android:viewportWidth="68" android:viewportHeight="42">
+    <group android:translateX="-23" android:translateY="-40">
+        <path android:pathData="M33,66 Q54,24 75,66" android:strokeWidth="6"
+            android:strokeLineCap="round" android:strokeColor="#FF7D8A9B" android:fillColor="#00000000" />
+        <path android:fillColor="#FFE8962E" android:pathData="M33,66m-8,0a8,8 0,1 1,16 0a8,8 0,1 1,-16 0" />
+        <path android:fillColor="#00000000" android:strokeColor="#590E7C66" android:strokeWidth="3"
+            android:pathData="M75,66m-14,0a14,14 0,1 1,28 0a14,14 0,1 1,-28 0" />
+        <path android:fillColor="#FF0E7C66" android:pathData="M75,66m-9,0a9,9 0,1 1,18 0a9,9 0,1 1,-18 0" />
+    </group>
+</vector>
