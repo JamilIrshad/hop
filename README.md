@@ -92,7 +92,19 @@ Requirements: JDK 17 and the Android SDK (compileSdk 36).
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
-The release build is shrunk with R8 and signed with the local debug key, so it installs directly. Use your own keystore if you distribute it more widely.
+The release build is shrunk with R8. It is signed only when signing details are available (see below); otherwise Gradle produces `app-release-unsigned.apk`.
+
+### Signing and releases
+
+Every official Hop APK is signed with the same release key. Android only installs an update over an existing install when the keys match, so always download Hop from this repo's Releases. You can check an APK with `apksigner verify --print-certs Hop-<version>.apk`. The SHA-256 certificate digest must be:
+
+```
+ED:79:98:3E:EC:7A:33:2D:1E:D0:4F:17:DC:A2:04:D4:85:79:E9:23:73:C6:8B:D8:12:1F:8A:51:09:09:80:FA
+```
+
+- **Local builds:** copy `keystore.properties.example` to `keystore.properties` (git-ignored) and point it at the keystore.
+- **Automatic releases:** pushing a tag such as `v2.3` runs `.github/workflows/release.yml`. It builds and signs the APK, then attaches it to that release. It reads the repository secrets `HOP_KEYSTORE_BASE64`, `HOP_KEYSTORE_PASSWORD`, `HOP_KEY_ALIAS` and `HOP_KEY_PASSWORD`.
+- **Version 2.1** was signed with a development key. Moving from it to 2.2 or later needs a one-time uninstall first.
 
 To check Xiaomi's background pop-up permission from a computer:
 
