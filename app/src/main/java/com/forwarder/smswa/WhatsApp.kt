@@ -6,7 +6,10 @@ import android.content.pm.PackageManager
 import android.net.Uri
 
 object WhatsApp {
-    fun isInstalled(c: Context, pkg: String): Boolean = try {
+    fun isInstalled(c: Context, pkg: String): Boolean =
+        (BuildConfig.DEBUG && Prefs.isDemo(c)) || isReallyInstalled(c, pkg)
+
+    private fun isReallyInstalled(c: Context, pkg: String): Boolean = try {
         c.packageManager.getPackageInfo(pkg, 0); true
     } catch (e: PackageManager.NameNotFoundException) {
         false

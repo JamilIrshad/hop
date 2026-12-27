@@ -46,6 +46,14 @@ object Setup {
     private const val MIUI_OP_BACKGROUND_START = 10021
 
     fun read(c: Context): SetupState {
+        // Debug builds only: everything reads as set up, for screenshots on an emulator.
+        if (BuildConfig.DEBUG && Prefs.isDemo(c)) {
+            return SetupState(
+                smsGranted = true, notificationsGranted = true, autoSendOn = true,
+                isXiaomi = false, backgroundOpenAllowed = true, batteryUnrestricted = true,
+                whatsAppInstalled = true, launchBlocked = false,
+            )
+        }
         val xiaomi = Build.MANUFACTURER.lowercase() in setOf("xiaomi", "redmi", "poco")
         return SetupState(
             smsGranted = granted(c, Manifest.permission.RECEIVE_SMS),

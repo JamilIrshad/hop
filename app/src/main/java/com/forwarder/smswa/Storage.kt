@@ -21,6 +21,9 @@ object Prefs {
     fun isEnabled(c: Context): Boolean = sp(c).getBoolean("enabled", true)
     fun setEnabled(c: Context, v: Boolean) = sp(c).edit().putBoolean("enabled", v).apply()
 
+    /** Screenshot demo mode; only honoured in debug builds (see Setup.read). */
+    fun isDemo(c: Context): Boolean = sp(c).getBoolean("demo", false)
+
     fun isOnboarded(c: Context): Boolean = sp(c).getBoolean("onboarded", false)
     fun setOnboarded(c: Context, v: Boolean) = sp(c).edit().putBoolean("onboarded", v).apply()
 
