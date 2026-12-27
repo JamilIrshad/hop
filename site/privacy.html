@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hop: privacy policy</title>
+<meta name="description" content="What Hop does with your texts and notifications: everything stays on your phone, except the messages it sends to the WhatsApp chats you choose.">
+<link rel="icon" href="assets/icon.png">
+<style>
+@font-face { font-family: "Bricolage"; src: url("assets/bricolage.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+:root { --paper: #F2F4F6; --surface: #fff; --ink: #14213D; --muted: #5E6B7A; --line: #D9DEE5; --wa: #0E7C66; }
+@media (prefers-color-scheme: dark) { :root { --paper: #0E1626; --surface: #17223A; --ink: #E8EDF5; --muted: #93A0B4; --line: #26324A; --wa: #3CC3A1; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Bricolage", system-ui, sans-serif; font-variation-settings: "opsz" 14; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+main { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
+a { color: var(--wa); }
+:focus-visible { outline: 3px solid var(--wa); outline-offset: 3px; border-radius: 6px; }
+.back { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 24px; letter-spacing: -.03em; font-variation-settings: "opsz" 48; }
+.back svg { width: 36px; height: 22px; }
+h1 { font-size: clamp(40px, 7vw, 64px); line-height: 1; letter-spacing: -.03em; font-weight: 800; font-variation-settings: "opsz" 96; margin: 56px 0 16px; text-wrap: balance; }
+h2 { font-size: 24px; letter-spacing: -.01em; font-weight: 700; font-variation-settings: "opsz" 32; margin: 48px 0 8px; }
+p, li { color: var(--muted); text-wrap: pretty; }
+p strong, li strong { color: var(--ink); font-weight: 650; }
+.updated { font-size: 15px; }
+.summary { background: var(--surface); border-radius: 24px; padding: 8px 28px; margin-top: 32px; box-shadow: 0 1px 2px rgba(20,33,61,.06), 0 8px 24px -6px rgba(20,33,61,.12); }
+.summary p { color: var(--ink); }
+ul { padding-left: 1.2em; }
+li + li { margin-top: 6px; }
+footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="index.html" aria-label="Back to the Hop home page">
+    <svg viewBox="0 0 68 42" aria-hidden="true">
+      <path d="M10 26 Q31 -16 52 26" fill="none" stroke="#7D8A9B" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="10" cy="26" r="8" fill="#E8962E"/>
+      <circle cx="52" cy="26" r="14" fill="none" stroke="#0E7C66" stroke-opacity=".35" stroke-width="3"/>
+      <circle cx="52" cy="26" r="9" fill="#0E7C66"/>
+    </svg>Hop
+  </a>
+
+  <h1>Privacy policy</h1>
+  <p class="updated">Last changed 27 December 2026. Applies to Hop 2.3 and later.</p>
+
+  <div class="summary">
+    <p><strong>In short:</strong> Hop has no server, no account and no internet permission. Your texts and notifications stay on your phone, except the messages Hop sends to the WhatsApp chats you choose, through the WhatsApp app on that phone. Nobody else, including the people who make Hop, can see them.</p>
+  </div>
+
+  <h2>What Hop reads</h2>
+  <ul>
+    <li><strong>Incoming texts (SMS):</strong> the sender and the text of each new message, the moment it arrives. Hop can't read messages already in your inbox.</li>
+    <li><strong>Notifications from apps you pick</strong>, only if you turn this on: the title and text of new notifications from those apps. Hop ignores notifications from every other app. Android 15 and newer hide some sensitive notifications from Hop; those are skipped.</li>
+    <li><strong>Calls</strong>, only if you turn on missed-call alerts: whether a call was answered, and the caller's number. Hop never answers, records or makes calls, and doesn't read your contacts.</li>
+    <li><strong>Battery level</strong>, for the low-battery alert and the daily check-in.</li>
+    <li><strong>WhatsApp's screen</strong>, through an Accessibility service that only works inside WhatsApp and WhatsApp Business. Hop uses it to check that the message box holds the right text and to tap Send, right after it opened the chat itself.</li>
+  </ul>
+
+  <h2>Where it goes</h2>
+  <p>Hop turns each text, notification or alert into a WhatsApp message and sends it, from your own WhatsApp account, to the chats you entered in Hop. Once sent, it is an ordinary WhatsApp message, covered by <a href="https://www.whatsapp.com/legal/privacy-policy">WhatsApp's privacy policy</a>. Hop sends nothing anywhere else: Android doesn't give it internet access, and it has no analytics, crash reporting, ads or trackers.</p>
+
+  <h2>What Hop keeps on the phone</h2>
+  <ul>
+    <li><strong>Your settings:</strong> the WhatsApp numbers to send to, your filters, and the apps you picked.</li>
+    <li><strong>Messages waiting to be sent</strong>, for example while the phone is locked. Each is removed once it has been sent or opened.</li>
+    <li><strong>A history of the last 50 forwards</strong>, so you can see what happened to each. Clear it any time in Settings, Clear history.</li>
+  </ul>
+  <p>All of this lives in Hop's private storage. Hop opts out of Android's cloud backup, so it isn't copied to Google Drive. Uninstalling Hop deletes everything.</p>
+
+  <h2>Permissions</h2>
+  <p>Hop asks for: receive SMS, show notifications, run in the background, and its Accessibility service. Only if you turn the matching feature on: notification access, phone state and call log (for missed-call alerts). It also restarts its daily check-in after the phone reboots. It doesn't ask for internet access, contacts, location, your message inbox, or permission to send SMS or make calls.</p>
+
+  <h2>Children</h2>
+  <p>Hop is meant for adults forwarding texts from a phone and SIM they own or may use. Don't use it to forward someone else's messages without their consent.</p>
+
+  <h2>Questions</h2>
+  <p>Hop's source code is public, so you can check all of the above yourself. Ask questions or report a problem on <a href="https://github.com/JamilIrshad/hop/issues">GitHub</a>.</p>
+
+  <footer>Hop is an independent project. It is not affiliated with, endorsed by, or connected to WhatsApp or Meta.</footer>
+</main>
+</body>
+</html>

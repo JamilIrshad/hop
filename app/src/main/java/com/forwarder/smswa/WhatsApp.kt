@@ -15,11 +15,9 @@ object WhatsApp {
         false
     }
 
-    /** Opens the recipient's chat in WhatsApp with [text] typed into the message box. */
-    fun chatIntent(c: Context, text: String): Intent {
-        val uri = Uri.parse(
-            "https://api.whatsapp.com/send?phone=${Prefs.recipient(c)}&text=${Uri.encode(text)}"
-        )
+    /** Opens the chat with [to] (digits) in WhatsApp, with [text] typed into the message box. */
+    fun chatIntent(c: Context, text: String, to: String): Intent {
+        val uri = Uri.parse("https://api.whatsapp.com/send?phone=$to&text=${Uri.encode(text)}")
         return Intent(Intent.ACTION_VIEW, uri)
             .setPackage(Prefs.waPackage(c))
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

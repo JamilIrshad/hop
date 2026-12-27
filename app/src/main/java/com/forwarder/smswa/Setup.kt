@@ -25,6 +25,14 @@ data class SetupState(
     val batteryUnrestricted: Boolean,
     val whatsAppInstalled: Boolean,
     val launchBlocked: Boolean,
+    /** Apps were picked for notification forwarding. */
+    val appsChosen: Boolean = false,
+    val notificationAccessOn: Boolean = true,
+    /** Missed-call alerts are turned on. */
+    val callsWanted: Boolean = false,
+    val callsGranted: Boolean = true,
+    val maker: Maker = Maker.OTHER,
+    val makerSettingDone: Boolean = true,
 ) {
     /** Xiaomi pop-up permission: trust the system value, else the service's last observation. */
     val backgroundOpenOk: Boolean get() = !isXiaomi || (backgroundOpenAllowed ?: !launchBlocked)
@@ -37,10 +45,27 @@ data class SetupState(
             if (!autoSendOn) add(SetupItem.AUTO_SEND)
             if (!backgroundOpenOk) add(SetupItem.BACKGROUND_OPEN)
             if (!notificationsGranted) add(SetupItem.NOTIFICATIONS)
+            if (appsChosen && !notificationAccessOn) add(SetupItem.APP_NOTIFICATIONS)
+            if (callsWanted && !callsGranted) add(SetupItem.CALLS)
         }
 }
 
-enum class SetupItem { WHATSAPP, SMS, NOTIFICATIONS, AUTO_SEND, BACKGROUND_OPEN, BATTERY }
+enum class SetupItem {
+    WHATSAPP, SMS, NOTIFICATIONS, AUTO_SEND, BACKGROUND_OPEN, BATTERY, MAKER, APP_NOTIFICATIONS, CALLS
+}
+
+/** Phone makers whose own battery managers stop background apps, each with its own setting. */
+enum class Maker { OPPO, SAMSUNG, VIVO, HUAWEI, OTHER;
+    companion object {
+        fun current(): Maker = when (Build.MANUFACTURER.lowercase()) {
+            "oppo", "realme", "oneplus" -> OPPO
+            "samsung" -> SAMSUNG
+            "vivo", "iqoo" -> VIVO
+            "huawei", "honor" -> HUAWEI
+            else -> OTHER
+        }
+    }
+}
 
 object Setup {
     private const val MIUI_OP_BACKGROUND_START = 10021
@@ -65,8 +90,18 @@ object Setup {
                 .isIgnoringBatteryOptimizations(c.packageName),
             whatsAppInstalled = WhatsApp.isInstalled(c, Prefs.waPackage(c)),
             launchBlocked = Prefs.isLaunchBlocked(c),
+            appsChosen = Prefs.notifApps(c).isNotEmpty(),
+            notificationAccessOn = AppNotificationListener.isEnabled(c),
+            callsWanted = Prefs.missedCalls(c),
+            callsGranted = callPermissions().all { granted(c, it) },
+            maker = Maker.current(),
+            makerSettingDone = Prefs.makerSettingDone(c),
         )
     }
+
+    /** Needed for missed-call alerts: call state, and the caller's number. */
+    fun callPermissions(): Array<String> =
+        arrayOf(Manifest.permission.READ_PHONE_STATE, Manifest.permission.READ_CALL_LOG)
 
     private fun granted(c: Context, p: String) =
         c.checkSelfPermission(p) == PackageManager.PERMISSION_GRANTED
@@ -135,28 +170,29 @@ object Setup {
         }
     }
 
-    /** Queues a test message and returns its id (to follow it in [History]). */
-    fun sendTest(c: Context): Int {
-        val msg = MessageQueue.add(
-            c, "Test", "This is a test from Hop. If you can read this, forwarding works."
-        )
-        Forwarder.dispatch(c)
-        return msg.id
-    }
+    /** Queues a test message to every recipient and returns the first one's id (to follow it in [History]). */
+    fun sendTest(c: Context): Int =
+        Forwarder.forward(c, Kind.TEST, c.getString(R.string.test_from), c.getString(R.string.test_body)) ?: -1
 
     /** Re-sends a history entry the way the fallback notification does. */
     fun sendNow(c: Context, e: HistoryEntry) {
+        val text = e.text.ifEmpty { Forwarder.compose(c, e.kind, e.from, e.body, null) }
         c.startActivity(
             Intent(c, TapToSendActivity::class.java)
                 .putExtra(TapToSendActivity.EXTRA_ID, e.id)
-                .putExtra(TapToSendActivity.EXTRA_TEXT, "SMS from ${e.from}:\n${e.body}")
+                .putExtra(TapToSendActivity.EXTRA_TEXT, text)
+                .putExtra(TapToSendActivity.EXTRA_TO, e.to)
         )
     }
 
-    /** "+923001234567" → "+92 300 1234567" (international grouping). */
+    /**
+     * "+923001234567" → "+92 300 1234567" (international grouping), kept left-to-right so it
+     * reads correctly inside Urdu or Arabic text.
+     */
     fun displayNumber(digits: String): String {
         if (digits.isBlank()) return ""
         val e164 = "+$digits"
-        return android.telephony.PhoneNumberUtils.formatNumber(e164, "US") ?: e164
+        val formatted = android.telephony.PhoneNumberUtils.formatNumber(e164, "US") ?: e164
+        return "\u2066$formatted\u2069" // LEFT-TO-RIGHT ISOLATE ... POP DIRECTIONAL ISOLATE
     }
 }

@@ -257,6 +257,15 @@ section { padding: 112px 0 0; }
   .screens figure:nth-child(2) { margin-top: 0; }
 }
 
+/* Features */
+.features { margin-top: 56px; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 56px; }
+.feature { display: grid; grid-template-columns: 28px 1fr; align-content: start; gap: 4px 16px; padding: 24px 0; border-top: 1px solid var(--line); }
+.feature i { grid-row: span 2; width: 12px; height: 12px; border-radius: 50%; margin-top: 8px; }
+.feature h3 { font-size: 20px; }
+.feature p { color: var(--muted); }
+.feature code { font-family: inherit; font-weight: 700; color: var(--ink); }
+@media (max-width: 820px) { .features { grid-template-columns: 1fr; } }
+
 /* Privacy */
 .privacy-grid { margin-top: 56px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
 .perm-card { background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 12px 28px 20px; }
@@ -356,6 +365,7 @@ footer a { color: var(--muted); }
     <a class="brand" href="#" aria-label="Hop home"><svg aria-hidden="true"><use href="#mark"/></svg>Hop</a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
+      <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
       <a href="#setup">Setup</a>
       <a href="#questions">Questions</a>
@@ -374,7 +384,7 @@ footer a { color: var(--muted); }
         <a class="btn btn-primary" href="#download"><svg aria-hidden="true"><use href="#down"/></svg>Download for Android</a>
         <a class="btn btn-quiet" href="#how">See how it works</a>
       </div>
-      <p class="hero-note">Free. Android 8 or newer. 1.5 MB.</p>
+      <p class="hero-note">Free. Android 8 or newer. 1.7 MB.</p>
 
       <div class="relay" aria-label="Example: a text arrives on the phone and Hop sends it to a WhatsApp chat">
         <div class="relay-col">
@@ -464,6 +474,26 @@ footer a { color: var(--muted); }
     </div>
   </section>
 
+  <!-- More than texts -->
+  <section id="features">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Send only what matters, wherever it's needed.</h2>
+        <p class="lede">Hop forwards every text by default. Settings let you narrow that down, add other chats, and get word about things that aren't texts at all.</p>
+      </div>
+      <div class="features">
+        <div class="feature reveal"><i style="background:var(--sms)"></i><h3>Codes on their own line</h3><p>When a text holds a one-time code, it goes first, as <code>🔑 482913</code>, so you can read it at a glance and copy it.</p></div>
+        <div class="feature reveal"><i style="background:var(--sms)"></i><h3>Filters</h3><p>Forward every text, only texts with a code, only certain senders, or everyone except certain senders. Add keywords like <em>debited</em> to narrow it further.</p></div>
+        <div class="feature reveal"><i style="background:var(--wa)"></i><h3>Up to three chats</h3><p>Send each text to you, a partner and an accountant, say. Hop sends to each in turn.</p></div>
+        <div class="feature reveal"><i style="background:var(--wa)"></i><h3>Notifications from apps</h3><p>Pick bank, delivery or shopping apps, and their new notifications are forwarded like texts.</p></div>
+        <div class="feature reveal"><i style="background:var(--warn)"></i><h3>Missed calls</h3><p>Hop can't take calls, but it can tell you who called while you were away.</p></div>
+        <div class="feature reveal"><i style="background:var(--warn)"></i><h3>Low battery and a daily check-in</h3><p>A message when the phone runs low, and an optional morning note that it's still forwarding. Handy for a spare phone in a drawer.</p></div>
+        <div class="feature reveal"><i style="background:var(--muted)"></i><h3>Dual SIM</h3><p>On phones with two SIMs in use, each message says which SIM the text arrived on.</p></div>
+        <div class="feature reveal"><i style="background:var(--muted)"></i><h3>English, Urdu and Arabic</h3><p>Hop follows your phone's language, right-to-left layout included.</p></div>
+      </div>
+    </div>
+  </section>
+
   <!-- Privacy -->
   <section id="privacy">
     <div class="wrap">
@@ -478,9 +508,12 @@ footer a { color: var(--muted); }
           <div class="perm"><b>Tap Send in WhatsApp</b><span>An Accessibility service that only works inside WhatsApp and WhatsApp Business.</span></div>
           <div class="perm"><b>Show notifications</b><span>For the one-tap fallback when a text can't go out by itself.</span></div>
           <div class="perm"><b>Keep running in the background</b><span>So battery saving doesn't put Hop to sleep between texts.</span></div>
+          <h3>Only if you turn them on</h3>
+          <div class="perm"><b>Read notifications from apps you pick</b><span>For bank or delivery apps that don't send SMS. Hop ignores every other app.</span></div>
+          <div class="perm"><b>See calls</b><span>For missed-call alerts: who called, nothing else. Hop never answers, records or makes calls.</span></div>
           <h3>What it never asks for</h3>
           <ul class="no-list" aria-label="Permissions Hop does not have">
-            <li>Internet</li><li>Contacts</li><li>Location</li><li>Your message inbox</li><li>Sending SMS</li><li>Phone calls</li>
+            <li>Internet</li><li>Contacts</li><li>Location</li><li>Your message inbox</li><li>Sending SMS</li><li>Making calls</li>
           </ul>
         </div>
         <div class="privacy-facts">
@@ -547,7 +580,7 @@ footer a { color: var(--muted); }
       <div class="get-card reveal">
         <div>
           <h2>Get Hop for Android</h2>
-          <p class="lede">Version 2.2. A 1.5 MB APK for Android 8 or newer.</p>
+          <p class="lede">Version 2.3. A 1.7 MB APK for Android 8 or newer.</p>
           <a class="btn btn-primary" id="downloadLink" href="https://github.com/JamilIrshad/hop/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg>Download the APK</a>
         </div>
         <div class="verify">
@@ -566,7 +599,7 @@ footer a { color: var(--muted); }
 <footer>
   <div class="wrap">
     <p>Hop is an independent project. It is not affiliated with, endorsed by, or connected to WhatsApp or Meta.</p>
-    <p><a href="#top">Back to top</a></p>
+    <p><a href="privacy.html">Privacy policy</a> &nbsp; <a href="https://github.com/JamilIrshad/hop">Source code</a> &nbsp; <a href="#top">Back to top</a></p>
   </div>
 </footer>
 
@@ -584,7 +617,7 @@ footer a { color: var(--muted); }
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
   }, { rootMargin: "0px 0px -8% 0px" });
   document.querySelectorAll(".reveal").forEach((el, i) => {
-    el.style.transitionDelay = (el.closest(".steps, .screens, .privacy-facts") ? (Array.from(el.parentNode.children).indexOf(el) * 90) : 0) + "ms";
+    el.style.transitionDelay = (el.closest(".steps, .screens, .privacy-facts, .features") ? (Array.from(el.parentNode.children).indexOf(el) * 90) : 0) + "ms";
     io.observe(el);
   });
 

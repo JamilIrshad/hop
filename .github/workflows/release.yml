@@ -38,7 +38,7 @@ jobs:
           HOP_KEYSTORE_PASSWORD: ${{ secrets.HOP_KEYSTORE_PASSWORD }}
           HOP_KEY_ALIAS: ${{ secrets.HOP_KEY_ALIAS }}
           HOP_KEY_PASSWORD: ${{ secrets.HOP_KEY_PASSWORD }}
-        run: ./gradlew assembleRelease --no-daemon
+        run: ./gradlew testDebugUnitTest assembleRelease --no-daemon
 
       - name: Verify signature
         run: |

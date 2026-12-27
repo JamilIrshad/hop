@@ -82,13 +82,16 @@ fun RelayGraphic(
     val smsColor by animateColorAsState(if (active) r.sms else r.muted.copy(alpha = 0.5f), label = "sms")
     val waColor by animateColorAsState(if (active) r.wa else r.muted.copy(alpha = 0.5f), label = "wa")
     val glyph = Color.White
+    val description = androidx.compose.ui.res.stringResource(
+        if (active) com.forwarder.smswa.R.string.forwarding_on else com.forwarder.smswa.R.string.forwarding_paused
+    )
 
     Box(
         modifier
             .fillMaxWidth()
             .height(height)
             .semantics {
-                contentDescription = if (active) "Forwarding is on" else "Forwarding is paused"
+                contentDescription = description
             }
     ) {
         Canvas(Modifier.fillMaxWidth().height(height)) {

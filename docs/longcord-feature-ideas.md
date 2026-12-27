@@ -1,5 +1,7 @@
 # Feature ideas from Longcord
 
+> Status: items 1 to 10 shipped in Hop 2.3 (missed calls, filters, notifications from apps, multiple chats, dual-SIM label, code line, health alerts, phone-maker setup help, Urdu and Arabic, privacy page).
+
 Source: a scan of longcord.app on 27 December 2026 (home page, Privacy, Terms and Delete your data; the site has no features, pricing, FAQ, docs or changelog pages).
 
 ## What Longcord is

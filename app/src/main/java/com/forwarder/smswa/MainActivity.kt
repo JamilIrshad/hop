@@ -16,27 +16,36 @@ import androidx.compose.runtime.setValue
 import com.forwarder.smswa.ui.Dashboard
 import com.forwarder.smswa.ui.Onboarding
 import com.forwarder.smswa.ui.RelayTheme
+import com.forwarder.smswa.ui.SettingsScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         Notifier.ensureChannel(this)
+        Health.scheduleCheckIn(this)
         setContent {
             RelayTheme {
-                var onboarding by rememberSaveable { mutableStateOf(!Prefs.isOnboarded(this)) }
+                var screen by rememberSaveable {
+                    mutableStateOf(if (Prefs.isOnboarded(this)) Screen.HOME else Screen.ONBOARDING)
+                }
                 AnimatedContent(
-                    targetState = onboarding,
+                    targetState = screen,
                     transitionSpec = { fadeIn(tween(320)).togetherWith(fadeOut(tween(180))) },
                     label = "root",
-                ) { showOnboarding ->
-                    if (showOnboarding) {
-                        Onboarding(onFinish = { onboarding = false })
-                    } else {
-                        Dashboard(onRunSetup = { onboarding = true })
+                ) { s ->
+                    when (s) {
+                        Screen.ONBOARDING -> Onboarding(onFinish = { screen = Screen.HOME })
+                        Screen.HOME -> Dashboard(onOpenSettings = { screen = Screen.SETTINGS })
+                        Screen.SETTINGS -> SettingsScreen(
+                            onBack = { screen = Screen.HOME },
+                            onRunSetup = { screen = Screen.ONBOARDING },
+                        )
                     }
                 }
             }
         }
     }
 }
+
+private enum class Screen { ONBOARDING, HOME, SETTINGS }
