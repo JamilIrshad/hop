@@ -14,7 +14,6 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -34,31 +33,20 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.SegmentedButton
-import androidx.compose.material3.SegmentedButtonDefaults
-import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,7 +55,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.forwarder.smswa.History
@@ -75,21 +62,24 @@ import com.forwarder.smswa.R
 import androidx.compose.foundation.Image
 import androidx.compose.ui.res.painterResource
 import com.forwarder.smswa.HistoryEntry
+import com.forwarder.smswa.Kind
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.foundation.border
 import com.forwarder.smswa.Prefs
 import com.forwarder.smswa.Setup
 import com.forwarder.smswa.Status
-import com.forwarder.smswa.WhatsApp
 
 @Composable
-fun Dashboard(onRunSetup: () -> Unit) {
+fun Dashboard(onOpenSettings: () -> Unit) {
     val context = LocalContext.current
     val version = rememberDataVersion("settings", History.PREFS)
     val enabled = remember(version) { Prefs.isEnabled(context) }
-    val number = remember(version) { Setup.displayNumber(Prefs.recipient(context)) }
+    val recipients = remember(version) { Prefs.recipients(context) }
+    val number = Setup.displayNumber(recipients.firstOrNull() ?: "")
     val state = remember(version) { Setup.read(context) }
     val history = remember(version) { History.all(context) }
     val newestSent = history.firstOrNull { it.status == Status.SENT }?.id
-    var showSettings by rememberSaveable { mutableStateOf(false) }
     val request = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {}
     val insets = WindowInsets.safeDrawing.asPaddingValues()
 
@@ -112,15 +102,15 @@ fun Dashboard(onRunSetup: () -> Unit) {
                     modifier = Modifier.size(width = 32.dp, height = 20.dp),
                 )
                 Spacer(Modifier.width(10.dp))
-                Text("Hop", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
-                IconButton(onClick = { showSettings = true }) {
-                    Icon(Icons.Filled.Settings, contentDescription = "Settings", tint = Relay.colors.muted)
+                Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
+                IconButton(onClick = onOpenSettings) {
+                    Icon(Icons.Filled.Settings, contentDescription = stringResource(R.string.settings), tint = Relay.colors.muted)
                 }
             }
         }
 
         item(key = "hero") {
-            Hero(enabled, number, newestSent) { Prefs.setEnabled(context, it) }
+            Hero(enabled, number, recipients.size - 1, newestSent) { Prefs.setEnabled(context, it) }
         }
 
         item(key = "attention") {
@@ -138,10 +128,10 @@ fun Dashboard(onRunSetup: () -> Unit) {
                 Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, top = 32.dp, bottom = 4.dp),
                 verticalAlignment = Alignment.Bottom,
             ) {
-                Text("Recent", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                Text(stringResource(R.string.recent), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
                 if (history.isNotEmpty()) {
                     Text(
-                        "${history.count { it.status == Status.SENT }} sent",
+                        history.count { it.status == Status.SENT }.let { pluralStringResource(R.plurals.sent_count, it, it) },
                         style = MaterialTheme.typography.labelMedium,
                         color = Relay.colors.muted,
                     )
@@ -153,7 +143,12 @@ fun Dashboard(onRunSetup: () -> Unit) {
             item(key = "empty") { EmptyHistory(enabled) { Setup.sendTest(context) } }
         } else {
             items(history, key = { it.id }) { entry ->
-                HistoryRow(entry, onSendNow = { Setup.sendNow(context, entry) }, modifier = Modifier.animateItem())
+                HistoryRow(
+                    entry,
+                    showRecipient = recipients.size > 1,
+                    onSendNow = { Setup.sendNow(context, entry) },
+                    modifier = Modifier.animateItem(),
+                )
             }
         }
     }
@@ -166,17 +161,10 @@ fun Dashboard(onRunSetup: () -> Unit) {
             .background(MaterialTheme.colorScheme.background.copy(alpha = 0.94f))
     )
     }
-
-    if (showSettings) {
-        SettingsSheet(
-            onDismiss = { showSettings = false },
-            onRunSetup = { showSettings = false; onRunSetup() },
-        )
-    }
 }
 
 @Composable
-private fun Hero(enabled: Boolean, number: String, newestSent: Int?, onToggle: (Boolean) -> Unit) {
+private fun Hero(enabled: Boolean, number: String, others: Int, newestSent: Int?, onToggle: (Boolean) -> Unit) {
     val r = Relay.colors
     Column(Modifier.padding(horizontal = 24.dp)) {
         Spacer(Modifier.height(8.dp))
@@ -192,13 +180,16 @@ private fun Hero(enabled: Boolean, number: String, newestSent: Int?, onToggle: (
         ) { on ->
             Column {
                 Text(
-                    if (on) "Forwarding is on" else "Forwarding is paused",
+                    stringResource(if (on) R.string.forwarding_on else R.string.forwarding_paused),
                     style = MaterialTheme.typography.displaySmall,
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    if (on) "New texts go to $number on WhatsApp."
-                    else "Texts that arrive now stay on this phone only.",
+                    when {
+                        !on -> stringResource(R.string.forwarding_paused_detail)
+                        others > 0 -> pluralStringResource(R.plurals.forwarding_on_detail_more, others, number, others)
+                        else -> stringResource(R.string.forwarding_on_detail, number)
+                    },
                     style = MaterialTheme.typography.bodyLarge,
                     color = r.muted,
                 )
@@ -214,7 +205,7 @@ private fun Hero(enabled: Boolean, number: String, newestSent: Int?, onToggle: (
                 .semantics { role = Role.Switch },
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("Forward new texts", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            Text(stringResource(R.string.forward_switch), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
             Switch(
                 checked = enabled,
                 onCheckedChange = onToggle,
@@ -236,13 +227,13 @@ private fun Attention(state: com.forwarder.smswa.SetupState, onRequestPermission
             .padding(horizontal = 20.dp, vertical = 16.dp)
     ) {
         Text(
-            if (n == 1) "One thing to fix" else "$n things to fix",
+            pluralStringResource(R.plurals.things_to_fix, n, n),
             style = MaterialTheme.typography.titleLarge,
             color = r.warn,
         )
         Spacer(Modifier.height(4.dp))
         Text(
-            "Until then, texts wait for your tap in a notification.",
+            stringResource(R.string.things_to_fix_detail),
             style = MaterialTheme.typography.bodyMedium,
             color = r.muted,
         )
@@ -257,25 +248,43 @@ private fun Attention(state: com.forwarder.smswa.SetupState, onRequestPermission
 private fun EmptyHistory(enabled: Boolean, onTest: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 20.dp)) {
         Text(
-            "Nothing forwarded yet. Texts that arrive while forwarding is on show up here, " +
-                "with what happened to each.",
+            stringResource(R.string.empty_history),
             style = MaterialTheme.typography.bodyLarge,
             color = Relay.colors.muted,
         )
         Spacer(Modifier.height(16.dp))
-        SecondaryButton("Send test message", onTest, enabled = enabled)
+        SecondaryButton(stringResource(R.string.send_test), onTest, enabled = enabled)
     }
 }
 
 @Composable
-private fun HistoryRow(entry: HistoryEntry, onSendNow: () -> Unit, modifier: Modifier = Modifier) {
+private fun HistoryRow(
+    entry: HistoryEntry,
+    showRecipient: Boolean,
+    onSendNow: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
     val r = Relay.colors
-    val (label, color) = when (entry.status) {
-        Status.SENT -> "Sent automatically" to r.wa
-        Status.NEEDS_TAP -> "Needs your tap" to r.smsInk
-        Status.WAITING_UNLOCK -> "Sends when you unlock" to r.muted
-        Status.QUEUED -> "Sending…" to r.muted
-        Status.OPENED -> "Opened in WhatsApp" to r.muted
+    val (labelRes, color) = when (entry.status) {
+        Status.SENT -> R.string.status_sent to r.wa
+        Status.NEEDS_TAP -> R.string.status_needs_tap to r.smsInk
+        Status.WAITING_UNLOCK -> R.string.status_waiting to r.muted
+        Status.QUEUED -> R.string.status_sending to r.muted
+        Status.OPENED -> R.string.status_opened to r.muted
+        Status.SKIPPED -> R.string.status_skipped to r.muted
+    }
+    val status = stringResource(labelRes)
+    val label = if (showRecipient && entry.to.isNotEmpty() && entry.status != Status.SKIPPED) {
+        stringResource(R.string.status_to, status, Setup.displayNumber(entry.to))
+    } else status
+    val title = when (entry.kind) {
+        Kind.CALL -> stringResource(R.string.history_missed_call, entry.from)
+        else -> entry.from
+    }
+    val body = when (entry.kind) {
+        Kind.CALL -> stringResource(R.string.history_missed_call_body)
+        Kind.APP -> stringResource(R.string.history_app_body, entry.body.replace('\n', ' '))
+        else -> entry.body
     }
     Column(modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
         HorizontalDivider(color = r.line)
@@ -285,7 +294,7 @@ private fun HistoryRow(entry: HistoryEntry, onSendNow: () -> Unit, modifier: Mod
             Column(Modifier.weight(1f)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        entry.from,
+                        title,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
@@ -302,7 +311,7 @@ private fun HistoryRow(entry: HistoryEntry, onSendNow: () -> Unit, modifier: Mod
                     )
                 }
                 Text(
-                    entry.body,
+                    body,
                     style = MaterialTheme.typography.bodyMedium,
                     color = r.muted,
                     maxLines = 2,
@@ -310,12 +319,12 @@ private fun HistoryRow(entry: HistoryEntry, onSendNow: () -> Unit, modifier: Mod
                     modifier = Modifier.padding(top = 2.dp),
                 )
                 Row(Modifier.padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    AnimatedContent(entry.status, label = "status") { _ ->
-                        Text(label, style = MaterialTheme.typography.labelMedium, color = color)
+                    AnimatedContent(label to color, label = "status") { (text, tint) ->
+                        Text(text, style = MaterialTheme.typography.labelMedium, color = tint)
                     }
                     if (entry.status == Status.NEEDS_TAP) {
                         Spacer(Modifier.weight(1f))
-                        QuietButton("Send now", onSendNow, color = r.wa, modifier = Modifier.offset(x = 12.dp))
+                        QuietButton(stringResource(R.string.send_now), onSendNow, color = r.wa, modifier = Modifier.offset(x = 12.dp))
                     }
                 }
             }
@@ -344,66 +353,8 @@ private fun StatusDot(status: Status) {
                 ) { Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(14.dp)) }
                 Status.NEEDS_TAP -> Box(Modifier.size(12.dp).clip(CircleShape).background(r.sms))
                 Status.WAITING_UNLOCK -> Icon(Icons.Filled.Lock, null, tint = r.muted, modifier = Modifier.size(16.dp))
+                Status.SKIPPED -> Box(Modifier.size(10.dp).clip(CircleShape).border(1.5.dp, r.line, CircleShape))
                 else -> Box(Modifier.size(10.dp).clip(CircleShape).background(r.line))
-            }
-        }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun SettingsSheet(onDismiss: () -> Unit, onRunSetup: () -> Unit) {
-    val context = LocalContext.current
-    val sheet = rememberModalBottomSheetState(skipPartiallyExpanded = true)
-    var number by rememberSaveable { mutableStateOf(Prefs.recipient(context)) }
-    var pkg by rememberSaveable { mutableStateOf(Prefs.waPackage(context)) }
-    val digits = number.filter { it.isDigit() }
-    val valid = digits.length in 8..15
-    val changed = digits != Prefs.recipient(context) || pkg != Prefs.waPackage(context)
-    val apps = listOf(Prefs.PKG_WHATSAPP to "WhatsApp", Prefs.PKG_WHATSAPP_BUSINESS to "WhatsApp Business")
-
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheet, containerColor = MaterialTheme.colorScheme.surfaceContainer) {
-        Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
-            Text("Settings", style = MaterialTheme.typography.headlineMedium)
-            Spacer(Modifier.height(20.dp))
-            OutlinedTextField(
-                value = number,
-                onValueChange = { v -> number = v.filter { it.isDigit() || it == ' ' }.take(20) },
-                prefix = { Text("+") },
-                label = { Text("Forward to") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
-                shape = RoundedCornerShape(16.dp),
-                supportingText = { if (!valid) Text("Use 8 to 15 digits, country code first.") },
-                modifier = Modifier.fillMaxWidth(),
-            )
-            Spacer(Modifier.height(12.dp))
-            SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
-                apps.forEachIndexed { i, (p, label) ->
-                    SegmentedButton(
-                        selected = pkg == p,
-                        onClick = { pkg = p },
-                        shape = SegmentedButtonDefaults.itemShape(i, apps.size),
-                        enabled = WhatsApp.isInstalled(context, p),
-                    ) { Text(label, maxLines = 1) }
-                }
-            }
-            Spacer(Modifier.height(16.dp))
-            PrimaryButton(
-                "Save changes",
-                onClick = {
-                    Prefs.setRecipient(context, digits)
-                    Prefs.setWaPackage(context, pkg)
-                    onDismiss()
-                },
-                enabled = valid && changed,
-            )
-            Spacer(Modifier.height(24.dp))
-            HorizontalDivider(color = Relay.colors.line)
-            Column(Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(0.dp)) {
-                QuietButton("Send test message", { Setup.sendTest(context); onDismiss() })
-                QuietButton("Run setup again", onRunSetup)
-                QuietButton("Clear history", { History.clear(context); onDismiss() }, color = Relay.colors.warn)
             }
         }
     }

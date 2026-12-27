@@ -273,3 +273,23 @@ fun StepDots(count: Int, current: Int, modifier: Modifier = Modifier) {
         }
     }
 }
+
+/** Lays out [content] left to right even in Urdu or Arabic, for phone numbers. */
+@Composable
+fun LeftToRight(content: @Composable () -> Unit) {
+    androidx.compose.runtime.CompositionLocalProvider(
+        androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr,
+        content = content,
+    )
+}
+
+/** Text whose direction follows its own content: Urdu labels stay right-to-left inside [LeftToRight]. */
+@Composable
+fun AutoDirText(text: String) {
+    Text(
+        text,
+        style = androidx.compose.material3.LocalTextStyle.current.merge(
+            androidx.compose.ui.text.TextStyle(textDirection = androidx.compose.ui.text.style.TextDirection.Content)
+        ),
+    )
+}

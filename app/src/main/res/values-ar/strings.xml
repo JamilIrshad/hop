@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_label">الإرسال التلقائي من Hop</string>
+    <string name="a11y_description">يضغط زر الإرسال في WhatsApp للرسائل التي جهّزها Hop لإعادة توجيهها. يعمل داخل WhatsApp فقط، وفقط بعد أن يفتح المحادثة بنفسه مباشرة.</string>
+    <string name="listener_label">إشعارات التطبيقات من Hop</string>
+
+    <!-- General -->
+    <string name="back">رجوع</string>
+    <string name="settings">الإعدادات</string>
+    <string name="allow">سماح</string>
+    <string name="continue_">متابعة</string>
+    <string name="continue_for_now">المتابعة الآن</string>
+    <string name="finish">إنهاء</string>
+    <string name="get_started">ابدأ</string>
+    <string name="save_changes">حفظ التغييرات</string>
+    <string name="open_settings">فتح الإعدادات</string>
+    <string name="open_app_info">فتح معلومات التطبيق</string>
+    <string name="open_accessibility">فتح إمكانية الوصول</string>
+    <string name="open_permissions">فتح الأذونات</string>
+    <string name="number_invalid">استخدم من 8 إلى 15 رقمًا، مع رمز الدولة أولًا.</string>
+    <string name="version_label">الإصدار %1$s</string>
+    <string name="toast_no_whatsapp">WhatsApp غير مثبّت</string>
+    <string name="unknown_sender">مرسل غير معروف</string>
+    <string name="unknown_caller">رقم غير معروف</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">رسائلك النصية تصل إلى WhatsApp</string>
+    <string name="welcome_body">كل رسالة SMS يستقبلها هذا الهاتف تُرسل إلى WhatsApp من حسابك أنت على WhatsApp، دون أن تلمس الهاتف.</string>
+    <string name="welcome_setup">يستغرق الإعداد نحو دقيقتين: رقم، وبعض الأذونات، ورسالة تجربة.</string>
+    <string name="recipient_title">إلى أين تُرسل الرسائل؟</string>
+    <string name="recipient_body">رقم WhatsApp الذي سيستقبلها. أضف رمز الدولة. يمكن أن يكون رقمك أنت.</string>
+    <string name="recipient_label">رقم WhatsApp</string>
+    <string name="send_with">الإرسال عبر</string>
+    <string name="perm_title">امنحه ما يحتاج إليه</string>
+    <string name="perm_body">كل عنصر يفتح الإعداد المناسب. عُد إلى هنا وستظهر علامة الإتمام تلقائيًا.</string>
+    <string name="perm_footnote_sms">قراءة الرسائل هي الشيء الوحيد الذي لا يعمل التطبيق بدونه.</string>
+    <string name="perm_footnote_rest">بدون الباقي، تنتظر الرسائل نقرتك. يمكنك الإكمال لاحقًا.</string>
+    <string name="test_title">إرسال تجربة</string>
+    <string name="test_body_onboarding">سيُفتح WhatsApp، وتُرسل الرسالة إلى %1$s، ثم تعود إلى هنا. لا تلمس الشاشة أثناء ذلك.</string>
+    <string name="send_test">إرسال رسالة تجربة</string>
+    <string name="send_another">إرسال أخرى</string>
+    <string name="test_sending">جارٍ الإرسال…</string>
+    <string name="test_sending_detail">جارٍ فتح WhatsApp.</string>
+    <string name="test_sent">تم الإرسال</string>
+    <string name="test_sent_detail">تحقق من المحادثة على الهاتف الآخر. كل شيء جاهز.</string>
+    <string name="test_needs_tap">أُرسلت إلى إشعاراتك بدلًا من ذلك</string>
+    <string name="test_needs_tap_detail">تعذّر إكمال الإرسال التلقائي. انقر على الإشعار لإرسالها، ثم راجع خطوة الإعداد.</string>
+    <string name="test_waiting">بانتظار فتح القفل</string>
+    <string name="test_waiting_detail">تُرسل فور فتح قفل الهاتف.</string>
+
+    <!-- Setup checklist -->
+    <string name="item_whatsapp">تثبيت WhatsApp</string>
+    <string name="item_whatsapp_detail">التطبيق الذي اخترته غير موجود على هذا الهاتف.</string>
+    <string name="item_sms">قراءة الرسائل الواردة</string>
+    <string name="item_sms_detail">ليعرف Hop لحظة وصول رسالة SMS.</string>
+    <string name="item_auto_send">الضغط على إرسال في WhatsApp نيابةً عنك</string>
+    <string name="item_auto_send_detail">فعّل الإرسال التلقائي من Hop في إمكانية الوصول. يعمل داخل WhatsApp فقط، مباشرة بعد أن يفتح محادثة.</string>
+    <string name="restricted_help">المفتاح باهت؟ في معلومات التطبيق، انقر على ⋮ ثم السماح بالإعدادات المقيدة، وحاول مرة أخرى.</string>
+    <string name="item_background">فتح WhatsApp من الخلفية</string>
+    <string name="item_background_detail">هواتف Xiaomi تمنع ذلك حتى تسمح بـ \"عرض النوافذ المنبثقة أثناء العمل في الخلفية\" (Display pop-up windows while running in the background) في الأذونات الأخرى.</string>
+    <string name="item_notifications">عرض إشعار للإرسال بنقرة</string>
+    <string name="item_notifications_detail">يُستخدم عندما يكون الهاتف مقفلًا، أو عندما يتعذّر إكمال الإرسال التلقائي.</string>
+    <string name="item_battery">الاستمرار في العمل في الخلفية</string>
+    <string name="item_battery_detail">يمنع توفير البطارية من إيقاف Hop.</string>
+    <string name="item_maker">السماح لـ Hop بالعمل على هذا الهاتف</string>
+    <string name="item_maker_done">قمت بذلك</string>
+    <string name="item_maker_help">لا يستطيع Hop التحقق من هذا الإعداد بنفسه. انقر أدناه بعد تغييره.</string>
+    <string name="maker_oppo">هواتف Oppo وrealme وOnePlus تغلق التطبيقات في الخلفية. في معلومات التطبيق، افتح استخدام البطارية (Battery usage) وفعّل السماح بالنشاط في الخلفية (Allow background activity) والسماح بالتشغيل التلقائي (Allow auto launch).</string>
+    <string name="maker_samsung">هواتف Samsung تضع التطبيقات غير المستخدمة في وضع السكون. في معلومات التطبيق، افتح البطارية واختر غير مقيد (Unrestricted).</string>
+    <string name="maker_vivo">هواتف Vivo تغلق التطبيقات في الخلفية. في معلومات التطبيق، افتح البطارية واسمح باستهلاك عالٍ للطاقة في الخلفية.</string>
+    <string name="maker_huawei">هواتف Huawei وHonor تغلق التطبيقات في الخلفية. في معلومات التطبيق، افتح البطارية ثم تشغيل التطبيق (App launch)، واضبط Hop على الإدارة يدويًا (Manage manually) مع تفعيل كل المفاتيح.</string>
+    <string name="maker_other">بعض الهواتف تغلق التطبيقات في الخلفية. في معلومات التطبيق، راجع البطارية واسمح لـ Hop بالعمل في الخلفية.</string>
+    <string name="item_app_notifs">قراءة إشعارات التطبيقات التي اخترتها</string>
+    <string name="item_app_notifs_detail">فعّل إشعارات التطبيقات من Hop في الوصول إلى الإشعارات. لا يقرأ Hop إلا التطبيقات التي اخترتها.</string>
+    <string name="item_calls">رؤية المكالمات الفائتة</string>
+    <string name="item_calls_detail">يتيح لـ Hop ملاحظة المكالمة الفائتة ومعرفة المتصل.</string>
+
+    <!-- Home -->
+    <string name="forwarding_on">إعادة التوجيه مفعّلة</string>
+    <string name="forwarding_paused">إعادة التوجيه متوقفة مؤقتًا</string>
+    <string name="forwarding_on_detail">الرسائل الجديدة تذهب إلى %1$s على WhatsApp.</string>
+    <plurals name="forwarding_on_detail_more">
+        <item quantity="zero">الرسائل الجديدة تذهب إلى %1$s و%2$d محادثة أخرى على WhatsApp.</item>
+        <item quantity="one">الرسائل الجديدة تذهب إلى %1$s و%2$d محادثة أخرى على WhatsApp.</item>
+        <item quantity="two">الرسائل الجديدة تذهب إلى %1$s و%2$d محادثتين أخريين على WhatsApp.</item>
+        <item quantity="few">الرسائل الجديدة تذهب إلى %1$s و%2$d محادثات أخرى على WhatsApp.</item>
+        <item quantity="many">الرسائل الجديدة تذهب إلى %1$s و%2$d محادثة أخرى على WhatsApp.</item>
+        <item quantity="other">الرسائل الجديدة تذهب إلى %1$s و%2$d محادثة أخرى على WhatsApp.</item>
+    </plurals>
+    <string name="forwarding_paused_detail">الرسائل التي تصل الآن تبقى على هذا الهاتف فقط.</string>
+    <string name="forward_switch">إعادة توجيه الرسائل الجديدة</string>
+    <plurals name="things_to_fix">
+        <item quantity="zero">%1$d أمر يحتاج إلى إصلاح</item>
+        <item quantity="one">%1$d أمر يحتاج إلى إصلاح</item>
+        <item quantity="two">%1$d أمران يحتاجان إلى إصلاح</item>
+        <item quantity="few">%1$d أمور تحتاج إلى إصلاح</item>
+        <item quantity="many">%1$d أمرًا يحتاج إلى إصلاح</item>
+        <item quantity="other">%1$d أمر يحتاج إلى إصلاح</item>
+    </plurals>
+    <string name="things_to_fix_detail">حتى ذلك الحين، تنتظر الرسائل نقرتك في إشعار.</string>
+    <string name="recent">الأخيرة</string>
+    <plurals name="sent_count">
+        <item quantity="zero">أُرسل %1$d</item>
+        <item quantity="one">أُرسل %1$d</item>
+        <item quantity="two">أُرسل %1$d</item>
+        <item quantity="few">أُرسل %1$d</item>
+        <item quantity="many">أُرسل %1$d</item>
+        <item quantity="other">أُرسل %1$d</item>
+    </plurals>
+    <string name="empty_history">لم تتم إعادة توجيه أي شيء بعد. الرسائل التي تصل أثناء تفعيل إعادة التوجيه تظهر هنا، مع ما حدث لكل منها.</string>
+    <string name="send_now">إرسال الآن</string>
+    <string name="status_sent">أُرسلت تلقائيًا</string>
+    <string name="status_needs_tap">تحتاج إلى نقرتك</string>
+    <string name="status_waiting">تُرسل عند فتح القفل</string>
+    <string name="status_sending">جارٍ الإرسال…</string>
+    <string name="status_opened">فُتحت في WhatsApp</string>
+    <string name="status_skipped">تخطّاها الفلتر</string>
+    <string name="status_to">%1$s إلى %2$s</string>
+    <string name="history_missed_call">مكالمة فائتة: %1$s</string>
+    <string name="history_missed_call_body">أُرسلت كتنبيه مكالمة فائتة</string>
+    <string name="history_app_body">إشعار: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_send_to">الإرسال إلى</string>
+    <string name="recipient_main">رقم WhatsApp الرئيسي</string>
+    <string name="recipient_extra">الإرسال أيضًا إلى</string>
+    <string name="add_recipient">إضافة محادثة أخرى</string>
+    <string name="remove_recipient">إزالة هذا الرقم</string>
+    <string name="recipients_note">كل محادثة إضافية تضيف نحو ثانية لكل رسالة، لأن Hop يرسلها واحدة تلو الأخرى.</string>
+    <string name="settings_what">ما الذي تتم إعادة توجيهه</string>
+    <string name="filter_all">كل الرسائل</string>
+    <string name="filter_codes">الرسائل التي تحتوي على رمز لمرة واحدة فقط</string>
+    <string name="filter_only">الرسائل من مرسلين محددين فقط</string>
+    <string name="filter_except">كل الرسائل باستثناء مرسلين محددين</string>
+    <string name="filter_senders">المرسلون</string>
+    <string name="filter_senders_help">واحد في كل سطر، اسم مثل MyBank أو رقم. يكفي جزء من الاسم.</string>
+    <string name="filter_keywords">فقط إذا احتوت الرسالة على</string>
+    <string name="filter_keywords_help">اختياري. كلمات مفصولة بفواصل، مثل: خصم، إيداع</string>
+    <string name="settings_message">الرسالة</string>
+    <string name="code_line">وضع الرموز في سطر مستقل</string>
+    <string name="code_line_help">يأتي الرمز لمرة واحدة أولًا بعد 🔑، ليسهل رؤيته ونسخه.</string>
+    <string name="sim_line">ذكر شريحة SIM التي وصلت إليها</string>
+    <string name="sim_line_help">يضيف SIM 1 أو SIM 2 عند استخدام الشريحتين.</string>
+    <string name="settings_also">إعادة توجيه أيضًا</string>
+    <string name="app_notifs">إشعارات التطبيقات</string>
+    <string name="app_notifs_none">لم يتم اختيار أي تطبيق. مفيد لتطبيقات البنوك والتوصيل التي لا ترسل SMS.</string>
+    <plurals name="app_notifs_count">
+        <item quantity="zero">%1$d تطبيق مختار</item>
+        <item quantity="one">%1$d تطبيق مختار</item>
+        <item quantity="two">%1$d تطبيقان مختاران</item>
+        <item quantity="few">%1$d تطبيقات مختارة</item>
+        <item quantity="many">%1$d تطبيقًا مختارًا</item>
+        <item quantity="other">%1$d تطبيق مختار</item>
+    </plurals>
+    <string name="app_notifs_access">يحتاج Hop إلى الوصول إلى الإشعارات لقراءتها. فعّل إشعارات التطبيقات من Hop.</string>
+    <string name="app_picker_help">الإشعارات الجديدة من هذه التطبيقات تذهب إلى محادثات WhatsApp، مثل الرسائل النصية. لا يمكن اختيار WhatsApp نفسه.</string>
+    <string name="app_picker_limits">يُخفي Android 15 والإصدارات الأحدث بعض الإشعارات، مثل الرموز، عن تطبيقات مثل Hop، لذا لا يمكن إعادة توجيهها.</string>
+    <string name="app_picker_search">البحث في التطبيقات</string>
+    <string name="missed_calls">المكالمات الفائتة</string>
+    <string name="missed_calls_help">يرسل اسم المتصل عندما تفوتك مكالمة.</string>
+    <string name="missed_calls_needs">يحتاج إلى إذن لرؤية المكالمات. فعّله للسماح.</string>
+    <string name="battery_alert">بطارية منخفضة</string>
+    <string name="battery_alert_help">يرسل رسالة عندما تنخفض بطارية هذا الهاتف.</string>
+    <string name="check_in">رسالة اطمئنان يومية</string>
+    <string name="check_in_help">رسالة قصيرة نحو الساعة 9 صباحًا كل يوم، لتعرف أن هذا الهاتف ما زال يعيد التوجيه.</string>
+    <string name="run_setup">تشغيل الإعداد مرة أخرى</string>
+    <string name="clear_history">مسح السجل</string>
+
+    <!-- Messages sent to WhatsApp -->
+    <string name="msg_header_sms">SMS من %1$s:</string>
+    <string name="msg_header_sms_sim">SMS من %1$s إلى %2$s:</string>
+    <string name="msg_header_app">إشعار %1$s:</string>
+    <string name="msg_missed_call">📞 مكالمة فائتة من %1$s</string>
+    <string name="msg_missed_call_sim">📞 مكالمة فائتة من %1$s على %2$s</string>
+    <string name="msg_header_alert">Hop:</string>
+    <string name="msg_header_test">تجربة Hop:</string>
+    <string name="test_from">تجربة</string>
+    <string name="test_body">إذا كنت تقرأ هذا، فإعادة التوجيه تعمل.</string>
+    <string name="sim_label">SIM %1$d</string>
+    <string name="sim_label_named">SIM %1$d (%2$s)</string>
+    <string name="alert_battery_low">🔋 بطارية هذا الهاتف منخفضة (%1$d%%). اشحنه لتستمر رسائلك في الوصول.</string>
+    <string name="check_in_text">✅ ما زالت إعادة التوجيه تعمل. البطارية %1$d%%. %2$s خلال اليوم الماضي.</string>
+    <plurals name="check_in_forwarded">
+        <item quantity="zero">%1$d رسالة أُعيد توجيهها</item>
+        <item quantity="one">%1$d رسالة أُعيد توجيهها</item>
+        <item quantity="two">%1$d رسالتان أُعيد توجيههما</item>
+        <item quantity="few">%1$d رسائل أُعيد توجيهها</item>
+        <item quantity="many">%1$d رسالة أُعيد توجيهها</item>
+        <item quantity="other">%1$d رسالة أُعيد توجيهها</item>
+    </plurals>
+
+    <!-- Notifications -->
+    <string name="channel_fallback">انقر لإعادة التوجيه</string>
+    <string name="channel_fallback_desc">رسائل تعذّر إرسالها إلى WhatsApp تلقائيًا</string>
+    <string name="channel_status">مشكلات</string>
+    <string name="channel_status_desc">عندما يمنع شيء ما Hop من إعادة التوجيه بنفسه</string>
+    <string name="notif_tap_title">انقر لإعادة التوجيه إلى WhatsApp</string>
+    <string name="notif_tap_title_to">انقر لإعادة التوجيه إلى %1$s</string>
+    <string name="notif_auto_send_off_title">الإرسال التلقائي من Hop متوقف</string>
+    <string name="notif_auto_send_off_text">ستنتظر الرسائل نقرتك حتى يتم تفعيله. انقر لفتح إمكانية الوصول وتفعيل الإرسال التلقائي من Hop.</string>
+</resources>

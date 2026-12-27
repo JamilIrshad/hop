@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_label">Hop آٹو سینڈ</string>
+    <string name="a11y_description">جو میسج Hop نے آگے بھیجنے کے لیے تیار رکھے ہیں، ان کے لیے WhatsApp میں Send کا بٹن دباتا ہے۔ یہ صرف WhatsApp میں کام کرتا ہے، اور صرف اس وقت جب اس نے خود ابھی چیٹ کھولی ہو۔</string>
+    <string name="listener_label">Hop ایپ نوٹیفکیشنز</string>
+
+    <!-- General -->
+    <string name="back">واپس</string>
+    <string name="settings">سیٹنگز</string>
+    <string name="allow">اجازت دیں</string>
+    <string name="continue_">جاری رکھیں</string>
+    <string name="continue_for_now">ابھی کے لیے جاری رکھیں</string>
+    <string name="finish">مکمل کریں</string>
+    <string name="get_started">شروع کریں</string>
+    <string name="save_changes">تبدیلیاں محفوظ کریں</string>
+    <string name="open_settings">سیٹنگز کھولیں</string>
+    <string name="open_app_info">ایپ کی معلومات کھولیں</string>
+    <string name="open_accessibility">ایکسیسبیلٹی کھولیں</string>
+    <string name="open_permissions">اجازتیں کھولیں</string>
+    <string name="number_invalid">8 سے 15 ہندسے لکھیں، شروع میں ملک کا کوڈ۔</string>
+    <string name="version_label">ورژن %1$s</string>
+    <string name="toast_no_whatsapp">WhatsApp انسٹال نہیں ہے</string>
+    <string name="unknown_sender">نامعلوم بھیجنے والا</string>
+    <string name="unknown_caller">ایک نامعلوم نمبر</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">آپ کے میسج، سیدھے WhatsApp پر</string>
+    <string name="welcome_body">اس فون پر آنے والا ہر SMS آپ کے اپنے WhatsApp سے WhatsApp پر بھیج دیا جاتا ہے، فون کو ہاتھ لگائے بغیر۔</string>
+    <string name="welcome_setup">سیٹ اپ میں تقریباً دو منٹ لگتے ہیں: ایک نمبر، چند اجازتیں، اور ایک ٹیسٹ۔</string>
+    <string name="recipient_title">میسج کہاں جائیں؟</string>
+    <string name="recipient_body">وہ WhatsApp نمبر جس پر میسج جائیں گے۔ ملک کا کوڈ ساتھ لکھیں۔ یہ آپ کا اپنا نمبر بھی ہو سکتا ہے۔</string>
+    <string name="recipient_label">WhatsApp نمبر</string>
+    <string name="send_with">کس سے بھیجیں</string>
+    <string name="perm_title">ضروری اجازتیں دیں</string>
+    <string name="perm_body">ہر آئٹم صحیح سیٹنگ کھولتا ہے۔ یہاں واپس آئیں تو اس پر خود ہی نشان لگ جائے گا۔</string>
+    <string name="perm_footnote_sms">میسج پڑھنے کی اجازت کے بغیر یہ بالکل کام نہیں کر سکتا۔</string>
+    <string name="perm_footnote_rest">باقی اجازتوں کے بغیر میسج آپ کے ٹیپ کا انتظار کریں گے۔ آپ یہ بعد میں مکمل کر سکتے ہیں۔</string>
+    <string name="test_title">ٹیسٹ بھیجیں</string>
+    <string name="test_body_onboarding">WhatsApp کھلے گا، میسج %1$s کو جائے گا، اور آپ یہاں واپس آ جائیں گے۔ اس دوران اسکرین کو ہاتھ نہ لگائیں۔</string>
+    <string name="send_test">ٹیسٹ میسج بھیجیں</string>
+    <string name="send_another">ایک اور بھیجیں</string>
+    <string name="test_sending">بھیجا جا رہا ہے…</string>
+    <string name="test_sending_detail">WhatsApp کھل رہا ہے۔</string>
+    <string name="test_sent">بھیج دیا</string>
+    <string name="test_sent_detail">دوسرے فون پر چیٹ دیکھیں۔ سب تیار ہے۔</string>
+    <string name="test_needs_tap">اس کے بجائے آپ کے نوٹیفکیشنز میں بھیج دیا</string>
+    <string name="test_needs_tap_detail">آٹو سینڈ مکمل نہیں ہو سکا۔ بھیجنے کے لیے نوٹیفکیشن پر ٹیپ کریں، پھر سیٹ اپ کا مرحلہ چیک کریں۔</string>
+    <string name="test_waiting">ان لاک کا انتظار ہے</string>
+    <string name="test_waiting_detail">فون ان لاک ہوتے ہی یہ بھیج دیا جائے گا۔</string>
+
+    <!-- Setup checklist -->
+    <string name="item_whatsapp">WhatsApp انسٹال کریں</string>
+    <string name="item_whatsapp_detail">آپ نے جو ایپ چنی ہے وہ اس فون پر نہیں ہے۔</string>
+    <string name="item_sms">آنے والے میسج پڑھنا</string>
+    <string name="item_sms_detail">تاکہ SMS آتے ہی Hop کو پتا چل جائے۔</string>
+    <string name="item_auto_send">آپ کی جگہ WhatsApp میں Send دبانا</string>
+    <string name="item_auto_send_detail">ایکسیسبیلٹی میں Hop آٹو سینڈ آن کریں۔ یہ صرف WhatsApp کے اندر کام کرتا ہے، چیٹ کھولنے کے فوراً بعد۔</string>
+    <string name="restricted_help">سوئچ دھندلا ہے؟ ایپ کی معلومات میں ⋮ پر ٹیپ کریں، پھر Allow restricted settings (محدود سیٹنگز کی اجازت دیں)، اور دوبارہ کوشش کریں۔</string>
+    <string name="item_background">بیک گراؤنڈ سے WhatsApp کھولنا</string>
+    <string name="item_background_detail">Xiaomi فون اسے تب تک روکتے ہیں جب تک آپ Other permissions میں \"Display pop-up windows while running in the background\" کی اجازت نہ دیں۔</string>
+    <string name="item_notifications">ٹیپ کر کے بھیجنے والا نوٹس دکھانا</string>
+    <string name="item_notifications_detail">جب فون لاک ہو، یا آٹو سینڈ مکمل نہ ہو سکے تو استعمال ہوتا ہے۔</string>
+    <string name="item_battery">بیک گراؤنڈ میں چلتے رہنا</string>
+    <string name="item_battery_detail">بیٹری سیونگ کو Hop کو سلانے سے روکتا ہے۔</string>
+    <string name="item_maker">اس فون پر Hop کو چلنے دیں</string>
+    <string name="item_maker_done">میں نے یہ کر لیا ہے</string>
+    <string name="item_maker_help">Hop یہ سیٹنگ خود چیک نہیں کر سکتا۔ تبدیل کرنے کے بعد نیچے ٹیپ کریں۔</string>
+    <string name="maker_oppo">Oppo، realme اور OnePlus فون بیک گراؤنڈ ایپس بند کر دیتے ہیں۔ ایپ کی معلومات میں Battery usage کھولیں اور Allow background activity اور Allow auto launch آن کریں۔</string>
+    <string name="maker_samsung">Samsung فون استعمال نہ ہونے والی ایپس کو سلا دیتے ہیں۔ ایپ کی معلومات میں Battery کھولیں اور Unrestricted چنیں۔</string>
+    <string name="maker_vivo">Vivo فون بیک گراؤنڈ ایپس بند کر دیتے ہیں۔ ایپ کی معلومات میں Battery کھولیں اور بیک گراؤنڈ میں زیادہ بیٹری استعمال کی اجازت دیں۔</string>
+    <string name="maker_huawei">Huawei اور Honor فون بیک گراؤنڈ ایپس بند کر دیتے ہیں۔ ایپ کی معلومات میں Battery، پھر App launch کھولیں، اور Hop کو Manage manually پر رکھ کر سارے سوئچ آن کریں۔</string>
+    <string name="maker_other">کچھ فون بیک گراؤنڈ ایپس بند کر دیتے ہیں۔ ایپ کی معلومات میں Battery دیکھیں اور Hop کو بیک گراؤنڈ میں چلنے کی اجازت دیں۔</string>
+    <string name="item_app_notifs">آپ کی چنی ہوئی ایپس کے نوٹیفکیشن پڑھنا</string>
+    <string name="item_app_notifs_detail">نوٹیفکیشن تک رسائی میں Hop ایپ نوٹیفکیشنز آن کریں۔ Hop صرف آپ کی چنی ہوئی ایپس پڑھتا ہے۔</string>
+    <string name="item_calls">مسڈ کالز دیکھنا</string>
+    <string name="item_calls_detail">تاکہ Hop کو مسڈ کال اور کال کرنے والے کا پتا چل سکے۔</string>
+
+    <!-- Home -->
+    <string name="forwarding_on">فارورڈنگ آن ہے</string>
+    <string name="forwarding_paused">فارورڈنگ رکی ہوئی ہے</string>
+    <string name="forwarding_on_detail">نئے میسج WhatsApp پر %1$s کو جاتے ہیں۔</string>
+    <plurals name="forwarding_on_detail_more">
+        <item quantity="one">نئے میسج WhatsApp پر %1$s اور %2$d مزید چیٹ کو جاتے ہیں۔</item>
+        <item quantity="other">نئے میسج WhatsApp پر %1$s اور %2$d مزید چیٹس کو جاتے ہیں۔</item>
+    </plurals>
+    <string name="forwarding_paused_detail">ابھی آنے والے میسج صرف اسی فون پر رہیں گے۔</string>
+    <string name="forward_switch">نئے میسج فارورڈ کریں</string>
+    <plurals name="things_to_fix">
+        <item quantity="one">%1$d چیز ٹھیک کرنی ہے</item>
+        <item quantity="other">%1$d چیزیں ٹھیک کرنی ہیں</item>
+    </plurals>
+    <string name="things_to_fix_detail">تب تک میسج نوٹیفکیشن میں آپ کے ٹیپ کا انتظار کریں گے۔</string>
+    <string name="recent">حالیہ</string>
+    <plurals name="sent_count">
+        <item quantity="one">%1$d بھیجا گیا</item>
+        <item quantity="other">%1$d بھیجے گئے</item>
+    </plurals>
+    <string name="empty_history">ابھی تک کچھ فارورڈ نہیں ہوا۔ فارورڈنگ آن ہونے پر آنے والے میسج یہاں نظر آئیں گے، اور ہر ایک کے ساتھ کیا ہوا وہ بھی۔</string>
+    <string name="send_now">ابھی بھیجیں</string>
+    <string name="status_sent">خود بخود بھیج دیا</string>
+    <string name="status_needs_tap">آپ کا ٹیپ چاہیے</string>
+    <string name="status_waiting">ان لاک ہونے پر بھیجا جائے گا</string>
+    <string name="status_sending">بھیجا جا رہا ہے…</string>
+    <string name="status_opened">WhatsApp میں کھول دیا</string>
+    <string name="status_skipped">آپ کے فلٹر نے چھوڑ دیا</string>
+    <string name="status_to">%2$s کو: %1$s</string>
+    <string name="history_missed_call">مسڈ کال: %1$s</string>
+    <string name="history_missed_call_body">مسڈ کال الرٹ کے طور پر بھیجا گیا</string>
+    <string name="history_app_body">نوٹیفکیشن: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_send_to">کس کو بھیجیں</string>
+    <string name="recipient_main">مرکزی WhatsApp نمبر</string>
+    <string name="recipient_extra">اسے بھی بھیجیں</string>
+    <string name="add_recipient">ایک اور چیٹ شامل کریں</string>
+    <string name="remove_recipient">یہ نمبر ہٹائیں</string>
+    <string name="recipients_note">ہر اضافی چیٹ سے ہر میسج میں تقریباً ایک سیکنڈ کا اضافہ ہوتا ہے، کیونکہ Hop انہیں ایک ایک کر کے بھیجتا ہے۔</string>
+    <string name="settings_what">کیا فارورڈ کریں</string>
+    <string name="filter_all">ہر میسج</string>
+    <string name="filter_codes">صرف ون ٹائم کوڈ والے میسج</string>
+    <string name="filter_only">صرف کچھ خاص بھیجنے والوں کے میسج</string>
+    <string name="filter_except">کچھ خاص بھیجنے والوں کے علاوہ ہر میسج</string>
+    <string name="filter_senders">بھیجنے والے</string>
+    <string name="filter_senders_help">ہر لائن میں ایک، جیسے MyBank جیسا نام یا کوئی نمبر۔ نام کا کچھ حصہ بھی کافی ہے۔</string>
+    <string name="filter_keywords">صرف اگر میسج میں یہ ہو</string>
+    <string name="filter_keywords_help">اختیاری۔ کوما سے الگ کیے گئے الفاظ، مثلاً: debited, credited</string>
+    <string name="settings_message">میسج</string>
+    <string name="code_line">کوڈ الگ لائن میں لکھیں</string>
+    <string name="code_line_help">ون ٹائم کوڈ سب سے پہلے، 🔑 کے بعد آتا ہے، تاکہ آسانی سے نظر آئے اور کاپی ہو سکے۔</string>
+    <string name="sim_line">بتائیں کہ کس SIM پر آیا</string>
+    <string name="sim_line_help">دونوں SIM استعمال میں ہوں تو SIM 1 یا SIM 2 لکھ دیتا ہے۔</string>
+    <string name="settings_also">یہ بھی فارورڈ کریں</string>
+    <string name="app_notifs">ایپس کے نوٹیفکیشن</string>
+    <string name="app_notifs_none">کوئی نہیں چنی۔ بینک اور ڈیلیوری ایپس کے لیے مفید ہے جو SMS نہیں بھیجتیں۔</string>
+    <plurals name="app_notifs_count">
+        <item quantity="one">%1$d ایپ چنی گئی</item>
+        <item quantity="other">%1$d ایپس چنی گئیں</item>
+    </plurals>
+    <string name="app_notifs_access">انہیں پڑھنے کے لیے Hop کو نوٹیفکیشن تک رسائی چاہیے۔ Hop ایپ نوٹیفکیشنز آن کریں۔</string>
+    <string name="app_picker_help">ان ایپس کے نئے نوٹیفکیشن میسج کی طرح آپ کی WhatsApp چیٹس میں جاتے ہیں۔ WhatsApp خود نہیں چنا جا سکتا۔</string>
+    <string name="app_picker_limits">Android 15 اور نئے ورژن کچھ نوٹیفکیشنز، جیسے کوڈ، Hop جیسی ایپس سے چھپا دیتے ہیں۔ وہ فارورڈ نہیں ہو سکتے۔</string>
+    <string name="app_picker_search">ایپس تلاش کریں</string>
+    <string name="missed_calls">مسڈ کالز</string>
+    <string name="missed_calls_help">کال مس ہونے پر بتاتا ہے کہ کس نے کال کی۔</string>
+    <string name="missed_calls_needs">کالز دیکھنے کی اجازت چاہیے۔ اجازت دینے کے لیے آن کریں۔</string>
+    <string name="battery_alert">بیٹری کم</string>
+    <string name="battery_alert_help">اس فون کی بیٹری کم ہونے پر میسج بھیجتا ہے۔</string>
+    <string name="check_in">روزانہ چیک اِن</string>
+    <string name="check_in_help">ہر روز صبح تقریباً 9 بجے ایک مختصر میسج، تاکہ آپ کو پتا رہے کہ یہ فون ابھی بھی فارورڈ کر رہا ہے۔</string>
+    <string name="run_setup">سیٹ اپ دوبارہ چلائیں</string>
+    <string name="clear_history">ہسٹری صاف کریں</string>
+
+    <!-- Messages sent to WhatsApp -->
+    <string name="msg_header_sms">%1$s کی طرف سے SMS:</string>
+    <string name="msg_header_sms_sim">%1$s کی طرف سے %2$s پر SMS:</string>
+    <string name="msg_header_app">%1$s نوٹیفکیشن:</string>
+    <string name="msg_missed_call">📞 %1$s کی مسڈ کال</string>
+    <string name="msg_missed_call_sim">📞 %2$s پر %1$s کی مسڈ کال</string>
+    <string name="msg_header_alert">Hop:</string>
+    <string name="msg_header_test">Hop ٹیسٹ:</string>
+    <string name="test_from">ٹیسٹ</string>
+    <string name="test_body">اگر آپ یہ پڑھ سکتے ہیں تو فارورڈنگ کام کر رہی ہے۔</string>
+    <string name="sim_label">SIM %1$d</string>
+    <string name="sim_label_named">SIM %1$d (%2$s)</string>
+    <string name="alert_battery_low">🔋 اس فون کی بیٹری کم ہے (%1$d%%)۔ اسے چارج کریں تاکہ آپ کے میسج آتے رہیں۔</string>
+    <string name="check_in_text">✅ فارورڈنگ جاری ہے۔ بیٹری %1$d%%۔ پچھلے ایک دن میں %2$s۔</string>
+    <plurals name="check_in_forwarded">
+        <item quantity="one">%1$d میسج فارورڈ ہوا</item>
+        <item quantity="other">%1$d میسج فارورڈ ہوئے</item>
+    </plurals>
+
+    <!-- Notifications -->
+    <string name="channel_fallback">فارورڈ کرنے کے لیے ٹیپ کریں</string>
+    <string name="channel_fallback_desc">وہ میسج جو خود بخود WhatsApp پر نہیں بھیجے جا سکے</string>
+    <string name="channel_status">مسائل</string>
+    <string name="channel_status_desc">جب کوئی چیز Hop کو خود فارورڈ کرنے سے روکے</string>
+    <string name="notif_tap_title">WhatsApp پر فارورڈ کرنے کے لیے ٹیپ کریں</string>
+    <string name="notif_tap_title_to">%1$s کو فارورڈ کرنے کے لیے ٹیپ کریں</string>
+    <string name="notif_auto_send_off_title">Hop آٹو سینڈ بند ہے</string>
+    <string name="notif_auto_send_off_text">جب تک یہ آن نہیں ہوتا، میسج آپ کے ٹیپ کا انتظار کریں گے۔ ایکسیسبیلٹی کھولنے اور Hop آٹو سینڈ آن کرنے کے لیے ٹیپ کریں۔</string>
+</resources>

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/latest"><b>Download the latest APK</b></a>
+  <a href="../../releases/latest"><b>Download the latest APK</b></a> &nbsp;·&nbsp; <a href="https://jamilirshad.github.io/hop/">Website</a> &nbsp;·&nbsp; <a href="https://jamilirshad.github.io/hop/privacy.html">Privacy</a>
 </p>
 
 <p align="center">
@@ -30,7 +30,20 @@ Some texts only ever arrive by SMS: delivery updates, bank alerts, appointment r
 - **No servers, no accounts.** Hop uses the WhatsApp app already on the phone. Nothing passes through a third party.
 - **Hands-free.** Hop opens the chat, fills in the text and taps Send for you.
 - **Never loses a text.** If it can't send right away (the phone is locked, say), the text waits and goes out on unlock. You can also send it yourself with one tap from a notification.
-- **Tells you what happened.** Every forward is listed with its outcome: sent automatically, waiting for unlock, or needs your tap.
+- **Tells you what happened.** Every forward is listed with its outcome: sent automatically, waiting for unlock, needs your tap, or skipped by your filter.
+
+### More than texts
+
+All optional, in Settings:
+
+- **Codes on their own line.** A one-time code in a text goes first, as `🔑 482913`, so it's easy to spot and copy.
+- **Filters.** Forward every text, only texts with a code, only certain senders, or everyone except certain senders, optionally narrowed by keywords.
+- **Up to three chats.** Each text goes to every number, one after another.
+- **Notifications from apps.** Pick bank, delivery or shopping apps and their notifications are forwarded like texts. Android 15 and newer hide some sensitive notifications (such as codes) from apps like Hop; those are skipped.
+- **Missed calls.** Says who called while you were away.
+- **Low battery and a daily check-in.** A message when the battery runs low, and an optional note around 9 am that the phone is still forwarding.
+- **Dual SIM.** Says which SIM a text arrived on when both are in use.
+- **English, Urdu and Arabic**, with right-to-left layouts.
 
 ## How it works
 
@@ -67,6 +80,8 @@ The first launch walks you through it in four steps.
    - **Open WhatsApp from the background** (Xiaomi, Redmi, POCO only): in App info → Other permissions, allow **Display pop-up windows while running in the background**.
    - **Show a tap-to-send notice**: used for the fallback notification.
    - **Keep running in the background** (recommended): stops battery saving from putting Hop to sleep.
+   - **Let Hop run on this phone** (Oppo, realme, OnePlus, Samsung, Vivo, Huawei and Honor): these phones have their own battery managers. Hop explains which switch to change in App info.
+   - Turning on app notifications or missed calls later adds a matching item here (notification access, call permissions).
 4. **Send a test.** Hop sends a test message to the chat and shows you whether it worked.
 
 If something is turned off later, the home screen shows a **Things to fix** panel with a button for each item.
@@ -89,6 +104,7 @@ Requirements: JDK 17 and the Android SDK (compileSdk 36).
 ```sh
 ./gradlew assembleRelease     # app/build/outputs/apk/release/app-release.apk
 ./gradlew assembleDebug       # app/build/outputs/apk/debug/app-debug.apk
+./gradlew testDebugUnitTest   # unit tests for codes and filters
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
 
@@ -127,8 +143,13 @@ adb logcat -s SmsToWa
 | `ForwarderAccessibilityService.kt` | Opens the chat, checks the text, taps Send, handles lock and timeouts |
 | `TapToSendActivity.kt`, `Notifier.kt` | The one-tap fallback notification |
 | `Storage.kt` | Settings, the send queue, and the forward history |
+| `Rules.kt` | Finding one-time codes, filters, and the message layout (unit tested in `app/src/test`) |
+| `AppNotificationListener.kt` | Forwarding notifications from the apps you pick |
+| `Health.kt` | Battery level and the daily check-in |
 | `Setup.kt` | Permission checks and shortcuts to the right settings screens |
-| `ui/` | Jetpack Compose UI: theme, onboarding, home screen, relay animation |
+| `ui/` | Jetpack Compose UI: theme, onboarding, home screen, settings, relay animation |
+| `res/values-ur`, `res/values-ar` | Urdu and Arabic translations |
+| `site/` | The website, published to GitHub Pages by `.github/workflows/pages.yml` |
 
 Built with Kotlin, Jetpack Compose and Material 3. Headings use [Bricolage Grotesque](https://fonts.google.com/specimen/Bricolage+Grotesque) (SIL Open Font License).
 

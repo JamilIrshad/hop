@@ -1,6 +1,185 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Hop</string>
+    <string name="app_name" translatable="false">Hop</string>
     <string name="a11y_label">Hop auto-send</string>
-    <string name="a11y_description">Taps the Send button in WhatsApp for SMS messages this app has queued for forwarding. It only acts on WhatsApp, and only right after it opened a chat itself.</string>
+    <string name="a11y_description">Taps the Send button in WhatsApp for messages Hop has queued for forwarding. It only acts on WhatsApp, and only right after it opened a chat itself.</string>
+    <string name="listener_label">Hop app notifications</string>
+
+    <!-- General -->
+    <string name="back">Back</string>
+    <string name="settings">Settings</string>
+    <string name="allow">Allow</string>
+    <string name="continue_">Continue</string>
+    <string name="continue_for_now">Continue for now</string>
+    <string name="finish">Finish</string>
+    <string name="get_started">Get started</string>
+    <string name="save_changes">Save changes</string>
+    <string name="open_settings">Open settings</string>
+    <string name="open_app_info">Open App info</string>
+    <string name="open_accessibility">Open Accessibility</string>
+    <string name="open_permissions">Open permissions</string>
+    <string name="whatsapp" translatable="false">WhatsApp</string>
+    <string name="whatsapp_business" translatable="false">WhatsApp Business</string>
+    <string name="number_invalid">Use 8 to 15 digits, country code first.</string>
+    <string name="version_label">Version %1$s</string>
+    <string name="toast_no_whatsapp">WhatsApp is not installed</string>
+    <string name="unknown_sender">Unknown sender</string>
+    <string name="unknown_caller">an unknown number</string>
+
+    <!-- Onboarding -->
+    <string name="welcome_title">Your texts, delivered to WhatsApp</string>
+    <string name="welcome_body">Every SMS this phone receives is sent on to WhatsApp, from your own WhatsApp, without you touching the phone.</string>
+    <string name="welcome_setup">Setup takes about two minutes: a number, a few permissions, and a test.</string>
+    <string name="recipient_title">Where should texts go?</string>
+    <string name="recipient_body">The WhatsApp number that receives them. Include the country code. It can be your own number.</string>
+    <string name="recipient_placeholder" translatable="false">92 300 1234567</string>
+    <string name="recipient_label">WhatsApp number</string>
+    <string name="send_with">Send with</string>
+    <string name="perm_title">Give it what it needs</string>
+    <string name="perm_body">Each item opens the right setting. Come back here and it ticks itself off.</string>
+    <string name="perm_footnote_sms">Reading texts is the one thing it can\'t work without.</string>
+    <string name="perm_footnote_rest">Without the rest, texts wait for your tap. You can finish later.</string>
+    <string name="test_title">Send a test</string>
+    <string name="test_body_onboarding">WhatsApp opens, the message goes to %1$s, and you come back here. Hands off the screen while it runs.</string>
+    <string name="send_test">Send test message</string>
+    <string name="send_another">Send another</string>
+    <string name="test_sending">Sending…</string>
+    <string name="test_sending_detail">Opening WhatsApp.</string>
+    <string name="test_sent">Sent</string>
+    <string name="test_sent_detail">Check the chat on the other phone. You\'re all set.</string>
+    <string name="test_needs_tap">Sent to your notifications instead</string>
+    <string name="test_needs_tap_detail">Auto-send couldn\'t finish. Tap the notification to send it, then check the setup step.</string>
+    <string name="test_waiting">Waiting for unlock</string>
+    <string name="test_waiting_detail">It sends as soon as the phone is unlocked.</string>
+
+    <!-- Setup checklist -->
+    <string name="item_whatsapp">Install WhatsApp</string>
+    <string name="item_whatsapp_detail">The app you chose isn\'t on this phone.</string>
+    <string name="item_sms">Read incoming texts</string>
+    <string name="item_sms_detail">So Hop knows the moment an SMS arrives.</string>
+    <string name="item_auto_send">Tap Send in WhatsApp for you</string>
+    <string name="item_auto_send_detail">Turn on Hop auto-send in Accessibility. It only acts inside WhatsApp, right after it opens a chat.</string>
+    <string name="restricted_help">Switch greyed out? In App info, tap ⋮ then Allow restricted settings, and try again.</string>
+    <string name="item_background">Open WhatsApp from the background</string>
+    <string name="item_background_detail">Xiaomi phones block this until you allow \"Display pop-up windows while running in the background\" in Other permissions.</string>
+    <string name="item_notifications">Show a tap-to-send notice</string>
+    <string name="item_notifications_detail">Used when the phone is locked, or auto-send can\'t finish.</string>
+    <string name="item_battery">Keep running in the background</string>
+    <string name="item_battery_detail">Stops battery saving from putting Hop to sleep.</string>
+    <string name="item_maker">Let Hop run on this phone</string>
+    <string name="item_maker_done">I\'ve done this</string>
+    <string name="item_maker_help">Hop can\'t check this setting itself. Tap below once it\'s changed.</string>
+    <string name="maker_oppo">Oppo, realme and OnePlus phones close background apps. In App info, open Battery usage and turn on Allow background activity and Allow auto launch.</string>
+    <string name="maker_samsung">Samsung phones put unused apps to sleep. In App info, open Battery and choose Unrestricted.</string>
+    <string name="maker_vivo">Vivo phones close background apps. In App info, open Battery and allow high background power use.</string>
+    <string name="maker_huawei">Huawei and Honor phones close background apps. In App info, open Battery, App launch, and set Hop to Manage manually with every switch on.</string>
+    <string name="maker_other">Some phones close background apps. In App info, check Battery and allow Hop to run in the background.</string>
+    <string name="item_app_notifs">Read notifications from your picked apps</string>
+    <string name="item_app_notifs_detail">Turn on Hop app notifications in notification access. Hop only reads the apps you picked.</string>
+    <string name="item_calls">See missed calls</string>
+    <string name="item_calls_detail">Lets Hop notice a missed call and who it was from.</string>
+
+    <!-- Home -->
+    <string name="forwarding_on">Forwarding is on</string>
+    <string name="forwarding_paused">Forwarding is paused</string>
+    <string name="forwarding_on_detail">New texts go to %1$s on WhatsApp.</string>
+    <plurals name="forwarding_on_detail_more">
+        <item quantity="one">New texts go to %1$s and %2$d more chat on WhatsApp.</item>
+        <item quantity="other">New texts go to %1$s and %2$d more chats on WhatsApp.</item>
+    </plurals>
+    <string name="forwarding_paused_detail">Texts that arrive now stay on this phone only.</string>
+    <string name="forward_switch">Forward new texts</string>
+    <plurals name="things_to_fix">
+        <item quantity="one">One thing to fix</item>
+        <item quantity="other">%1$d things to fix</item>
+    </plurals>
+    <string name="things_to_fix_detail">Until then, texts wait for your tap in a notification.</string>
+    <string name="recent">Recent</string>
+    <plurals name="sent_count">
+        <item quantity="one">%1$d sent</item>
+        <item quantity="other">%1$d sent</item>
+    </plurals>
+    <string name="empty_history">Nothing forwarded yet. Texts that arrive while forwarding is on show up here, with what happened to each.</string>
+    <string name="send_now">Send now</string>
+    <string name="status_sent">Sent automatically</string>
+    <string name="status_needs_tap">Needs your tap</string>
+    <string name="status_waiting">Sends when you unlock</string>
+    <string name="status_sending">Sending…</string>
+    <string name="status_opened">Opened in WhatsApp</string>
+    <string name="status_skipped">Skipped by your filter</string>
+    <string name="status_to">%1$s to %2$s</string>
+    <string name="history_missed_call">Missed call: %1$s</string>
+    <string name="history_missed_call_body">Sent as a missed-call alert</string>
+    <string name="history_app_body">Notification: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_send_to">Send to</string>
+    <string name="recipient_main">Main WhatsApp number</string>
+    <string name="recipient_extra">Also send to</string>
+    <string name="add_recipient">Add another chat</string>
+    <string name="remove_recipient">Remove this number</string>
+    <string name="recipients_note">Each extra chat adds a second or so per text, since Hop sends them one at a time.</string>
+    <string name="settings_what">What to forward</string>
+    <string name="filter_all">Every text</string>
+    <string name="filter_codes">Only texts with a one-time code</string>
+    <string name="filter_only">Only texts from certain senders</string>
+    <string name="filter_except">Every text except certain senders</string>
+    <string name="filter_senders">Senders</string>
+    <string name="filter_senders_help">One per line, a name like MyBank or a number. Part of a name is enough.</string>
+    <string name="filter_keywords">Only if the text contains</string>
+    <string name="filter_keywords_help">Optional. Words separated by commas, for example: debited, credited</string>
+    <string name="settings_message">Message</string>
+    <string name="code_line">Put codes on their own line</string>
+    <string name="code_line_help">A one-time code goes first, after 🔑, so it\'s easy to spot and copy.</string>
+    <string name="sim_line">Say which SIM it came to</string>
+    <string name="sim_line_help">Adds SIM 1 or SIM 2 when both SIMs are in use.</string>
+    <string name="settings_also">Also forward</string>
+    <string name="app_notifs">Notifications from apps</string>
+    <string name="app_notifs_none">None picked. Good for bank and delivery apps that don\'t send SMS.</string>
+    <plurals name="app_notifs_count">
+        <item quantity="one">%1$d app picked</item>
+        <item quantity="other">%1$d apps picked</item>
+    </plurals>
+    <string name="app_notifs_access">Hop needs notification access to read them. Turn on Hop app notifications.</string>
+    <string name="app_picker_help">New notifications from these apps go to your WhatsApp chats, like texts. WhatsApp itself can\'t be picked.</string>
+    <string name="app_picker_limits">Android 15 and newer hides some notifications, such as codes, from apps like Hop. Those can\'t be forwarded.</string>
+    <string name="app_picker_search">Search apps</string>
+    <string name="missed_calls">Missed calls</string>
+    <string name="missed_calls_help">Sends who called when you miss a call.</string>
+    <string name="missed_calls_needs">Needs permission to see calls. Turn on to allow.</string>
+    <string name="battery_alert">Low battery</string>
+    <string name="battery_alert_help">Sends a message when this phone\'s battery runs low.</string>
+    <string name="check_in">Daily check-in</string>
+    <string name="check_in_help">A short message around 9 am each day, so you know this phone is still forwarding.</string>
+    <string name="run_setup">Run setup again</string>
+    <string name="clear_history">Clear history</string>
+
+    <!-- Messages sent to WhatsApp -->
+    <string name="msg_header_sms">SMS from %1$s:</string>
+    <string name="msg_header_sms_sim">SMS from %1$s to %2$s:</string>
+    <string name="msg_header_app">%1$s notification:</string>
+    <string name="msg_missed_call">📞 Missed call from %1$s</string>
+    <string name="msg_missed_call_sim">📞 Missed call from %1$s on %2$s</string>
+    <string name="msg_header_alert">Hop:</string>
+    <string name="msg_header_test">Hop test:</string>
+    <string name="test_from">Test</string>
+    <string name="test_body">If you can read this, forwarding works.</string>
+    <string name="sim_label">SIM %1$d</string>
+    <string name="sim_label_named">SIM %1$d (%2$s)</string>
+    <string name="alert_battery_low">🔋 This phone\'s battery is low (%1$d%%). Charge it so your texts keep coming.</string>
+    <string name="check_in_text">✅ Still forwarding. Battery %1$d%%. %2$s in the last day.</string>
+    <plurals name="check_in_forwarded">
+        <item quantity="one">%1$d message forwarded</item>
+        <item quantity="other">%1$d messages forwarded</item>
+    </plurals>
+
+    <!-- Notifications -->
+    <string name="channel_fallback">Tap to forward</string>
+    <string name="channel_fallback_desc">Messages that could not be sent to WhatsApp automatically</string>
+    <string name="channel_status">Problems</string>
+    <string name="channel_status_desc">When something stops Hop from forwarding on its own</string>
+    <string name="notif_tap_title">Tap to forward to WhatsApp</string>
+    <string name="notif_tap_title_to">Tap to forward to %1$s</string>
+    <string name="notif_auto_send_off_title">Hop auto-send is off</string>
+    <string name="notif_auto_send_off_text">Texts wait for your tap until it\'s on. Tap to open Accessibility and turn on Hop auto-send.</string>
 </resources>

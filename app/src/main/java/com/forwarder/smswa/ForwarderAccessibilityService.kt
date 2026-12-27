@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.telephony.TelephonyManager
 import android.util.Log
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
@@ -53,6 +54,48 @@ class ForwarderAccessibilityService : AccessibilityService() {
         override fun onReceive(context: Context, intent: Intent) = kick()
     }
 
+    /** Sends a WhatsApp message when the battery runs low (at most once every 6 hours). */
+    private val batteryReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            if (!Prefs.batteryAlert(context)) return
+            val now = System.currentTimeMillis()
+            if (now - Prefs.lastBatteryAlert(context) < 6 * 60 * 60 * 1000L) return
+            Prefs.setLastBatteryAlert(context, now)
+            val level = Health.batteryLevel(context)
+            Log.i(TAG, "Battery low ($level%)")
+            Forwarder.forward(context, Kind.ALERT, getString(R.string.app_name),
+                getString(R.string.alert_battery_low, level))
+        }
+    }
+
+    /** Ringing that ends without being answered is a missed call. */
+    private val callReceiver = object : BroadcastReceiver() {
+        private var ringing = false
+        private var answered = false
+        private var number: String? = null
+
+        override fun onReceive(context: Context, intent: Intent) {
+            when (intent.getStringExtra(TelephonyManager.EXTRA_STATE)) {
+                TelephonyManager.EXTRA_STATE_RINGING -> {
+                    if (!ringing) { ringing = true; answered = false; number = null }
+                    @Suppress("DEPRECATION")
+                    intent.getStringExtra(TelephonyManager.EXTRA_INCOMING_NUMBER)
+                        ?.takeIf { it.isNotBlank() }?.let { number = it }
+                }
+                TelephonyManager.EXTRA_STATE_OFFHOOK -> if (ringing) answered = true
+                TelephonyManager.EXTRA_STATE_IDLE -> {
+                    val missed = ringing && !answered
+                    val from = number ?: getString(R.string.unknown_caller)
+                    ringing = false; answered = false; number = null
+                    if (missed && Prefs.missedCalls(context)) {
+                        Log.i(TAG, "Missed call")
+                        Forwarder.forward(context, Kind.CALL, from, "")
+                    }
+                }
+            }
+        }
+    }
+
     private val openCheck = Runnable {
         val msg = armed ?: return@Runnable
         if (!sawWhatsApp) {
@@ -77,6 +120,9 @@ class ForwarderAccessibilityService : AccessibilityService() {
         } else {
             registerReceiver(unlockReceiver, filter)
         }
+        registerSystem(batteryReceiver, IntentFilter(Intent.ACTION_BATTERY_LOW))
+        registerSystem(callReceiver, IntentFilter(TelephonyManager.ACTION_PHONE_STATE_CHANGED))
+        Notifier.cancelAutoSendOff(this)
         kick() // send anything that queued up while the service was off
     }
 
@@ -94,7 +140,15 @@ class ForwarderAccessibilityService : AccessibilityService() {
         if (instance !== this) return
         instance = null
         handler.removeCallbacksAndMessages(null)
-        try { unregisterReceiver(unlockReceiver) } catch (_: IllegalArgumentException) {}
+        for (r in listOf(unlockReceiver, batteryReceiver, callReceiver)) {
+            try { unregisterReceiver(r) } catch (_: IllegalArgumentException) {}
+        }
+    }
+
+    /** Registers for a broadcast sent by the system. */
+    private fun registerSystem(r: BroadcastReceiver, f: IntentFilter) {
+        if (Build.VERSION.SDK_INT >= 33) registerReceiver(r, f, Context.RECEIVER_EXPORTED)
+        else registerReceiver(r, f)
     }
 
     override fun onInterrupt() {}
@@ -109,7 +163,7 @@ class ForwarderAccessibilityService : AccessibilityService() {
         handler.post {
             if (armed != null) {
                 // Busy with another message: just open the chat for the user to send.
-                openChat(msg.text)
+                openChat(msg)
                 return@post
             }
             arm(msg, fromQueue = false)
@@ -124,7 +178,7 @@ class ForwarderAccessibilityService : AccessibilityService() {
 
     private fun processNext() {
         if (armed != null) return
-        if (!Prefs.isEnabled(this) || Prefs.recipient(this).isBlank()) return
+        if (Prefs.recipients(this).isEmpty()) return
         val next = MessageQueue.peek(this) ?: return
         if (!deviceUnlocked()) {
             // Leave them queued; they go out on unlock. Show one-tap notifications meanwhile.
@@ -142,7 +196,7 @@ class ForwarderAccessibilityService : AccessibilityService() {
         armedFromQueue = fromQueue
         clicked = false
         sawWhatsApp = false
-        if (!openChat(msg.text)) {
+        if (!openChat(msg)) {
             fail(msg)
             return
         }
@@ -150,8 +204,8 @@ class ForwarderAccessibilityService : AccessibilityService() {
         handler.postDelayed(timeout, TIMEOUT_MS)
     }
 
-    private fun openChat(text: String): Boolean = try {
-        startActivity(WhatsApp.chatIntent(this, text))
+    private fun openChat(msg: PendingMessage): Boolean = try {
+        startActivity(WhatsApp.chatIntent(this, msg.text, msg.to))
         true
     } catch (e: ActivityNotFoundException) {
         Log.e(TAG, "WhatsApp not installed", e)
