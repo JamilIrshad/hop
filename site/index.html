@@ -172,6 +172,7 @@ p { margin: 0; text-wrap: pretty; }
 
 /* The relay: a text arrives on the amber side, hops the seam, lands on the teal side. */
 .relay {
+  position: relative;
   margin-top: clamp(40px, 5vw, 64px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(110px, 15vw, 210px) minmax(0, 1fr);
@@ -184,7 +185,8 @@ p { margin: 0; text-wrap: pretty; }
 .relay-label { font-size: 15px; font-weight: 650; }
 .wa .relay-label { color: var(--on-deep-muted); }
 
-.inbox { display: grid; align-content: start; gap: 10px; min-height: 270px; }
+/* Texts sit at the bottom, level with where messages arrive in the chat, so the hop between them is a gentle arc. */
+.inbox { display: grid; align-content: end; gap: 10px; min-height: 270px; }
 .notif {
   border-radius: 20px; padding: 14px 16px; background: var(--card); color: var(--card-ink);
   display: grid; grid-template-columns: 36px 1fr; gap: 4px 12px;
@@ -201,12 +203,10 @@ p { margin: 0; text-wrap: pretty; }
 .notif-head b { color: var(--card-ink); font-weight: 650; font-size: 15px; }
 .notif-body { font-size: 15.5px; line-height: 1.45; }
 
-.hop { position: relative; min-height: 160px; background: linear-gradient(90deg, var(--amber) 50%, var(--deep) 50%); }
-.hop svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.hop .hop-v { display: none; }
-.hop-path { fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 9; }
-.hop-h .hop-path { stroke: url(#arcH); }
-.hop-v .hop-path { stroke: url(#arcV); }
+.hop { min-height: 160px; background: linear-gradient(90deg, var(--amber) 50%, var(--deep) 50%); }
+/* The arc is drawn by the script from the real positions of the text and the chat, at its true proportions. */
+.arc { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.hop-path { fill: none; stroke: url(#arcG); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 1 9; }
 .hop-dot { fill: #FFFFFF; stroke: rgba(46, 28, 0, .25); stroke-width: 1.5; transition: fill 300ms var(--ease); }
 .hop-dot.landed { fill: var(--mint); stroke: none; }
 .hop-ring { fill: none; stroke: var(--mint); stroke-width: 2; opacity: 0; }
@@ -250,8 +250,6 @@ p { margin: 0; text-wrap: pretty; }
   .sms .relay-foot { display: none; }
   .inbox { min-height: 0; }
   .hop { min-height: 88px; height: 88px; background: linear-gradient(180deg, var(--amber) 50%, var(--deep) 50%); }
-  .hop .hop-h { display: none; }
-  .hop .hop-v { display: block; }
   .chat-body { min-height: 0; }
   .inbox { min-height: 236px; }
   #chat { height: 272px; }
@@ -468,7 +466,7 @@ footer p:last-child { display: flex; flex-wrap: wrap; column-gap: 20px; }
 footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
 footer a:hover { color: var(--ink); }
 
-html:not(.js) .hop-dot-layer { display: none; }
+html:not(.js) .arc { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .notif, .bubble, .setup-shot img { transition: none; }
 }
@@ -608,9 +606,6 @@ html:not(.js) .hop-dot-layer { display: none; }
     <symbol id="ticks" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5 9.5-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-    <!-- The arc changes colour where it crosses from the phone's side to WhatsApp's. -->
-    <linearGradient id="arcH" x1="0" y1="0" x2="1" y2="0"><stop offset=".5" stop-color="#2E1C00" stop-opacity=".55"/><stop offset=".5" stop-color="#E7F4EF" stop-opacity=".7"/></linearGradient>
-    <linearGradient id="arcV" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#2E1C00" stop-opacity=".55"/><stop offset=".5" stop-color="#E7F4EF" stop-opacity=".7"/></linearGradient>
   </defs>
 </svg>
 
@@ -652,18 +647,7 @@ html:not(.js) .hop-dot-layer { display: none; }
           <div class="relay-foot" aria-hidden="true"></div>
         </div>
 
-        <div class="hop" aria-hidden="true">
-          <svg class="hop-h" viewBox="0 0 200 160" preserveAspectRatio="none">
-            <path class="hop-path" d="M0 112 Q100 -14 200 112"/>
-          </svg>
-          <svg class="hop-v" viewBox="0 0 200 88" preserveAspectRatio="xMidYMid meet">
-            <path class="hop-path" d="M100 2 Q168 44 100 86"/>
-          </svg>
-          <svg class="hop-dot-layer" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
-            <circle class="hop-ring" r="10"/>
-            <circle class="hop-dot" r="7"/>
-          </svg>
-        </div>
+        <div class="hop" aria-hidden="true"></div>
 
         <div class="relay-col wa on-deep">
           <div class="relay-label">Your WhatsApp chat</div>
@@ -678,6 +662,14 @@ PKR 2,500 sent to Ali Raza. Your OTP for this payment was 482913.<span class="me
           </div>
           <div class="relay-foot"><p class="relay-status sent" id="relayStatus" aria-hidden="true"><i></i><span>Sent automatically</span></p><button type="button" class="relay-pause" id="relayPause" aria-pressed="false" hidden>Pause</button></div>
         </div>
+
+        <svg class="arc" aria-hidden="true">
+          <!-- Changes colour where it crosses from the phone's side to WhatsApp's; the script puts the switch on the seam. -->
+          <defs><linearGradient id="arcG" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E1C00" stop-opacity=".55"/><stop offset="1" stop-color="#E7F4EF" stop-opacity=".7"/></linearGradient></defs>
+          <path class="hop-path"/>
+          <circle class="hop-ring" r="10"/>
+          <circle class="hop-dot" r="7"/>
+        </svg>
       </div>
     </div>
   </div>
@@ -983,8 +975,11 @@ Your OTP for login is 482913. It expires in 5 minutes.<span class="meta">12:41<s
   const statusText = status.querySelector("span");
   const dot = document.querySelector(".hop-dot");
   const ring = document.querySelector(".hop-ring");
-  const hop = document.querySelector(".hop");
-  const layer = document.querySelector(".hop-dot-layer");
+  const relay = document.querySelector(".relay");
+  const hop = relay.querySelector(".hop");
+  const arcPath = relay.querySelector(".hop-path");
+  const grad = document.getElementById("arcG");
+  const stacked = matchMedia("(max-width: 820px)");
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const clock = (offsetMin) => new Date(Date.now() - offsetMin * 60000).toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
@@ -1012,19 +1007,31 @@ Your OTP for login is 482913. It expires in 5 minutes.<span class="meta">12:41<s
   const trim = (box, max, oldest) => { while (box.children.length > max) box[oldest].remove(); };
   const settle = (el) => requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("enter")));
 
-  // The path the dot follows, in the dot layer's pixel space.
-  const activePath = () => {
-    const v = hop.querySelector(".hop-v");
-    const svg = getComputedStyle(v).display !== "none" ? v : hop.querySelector(".hop-h");
-    return svg.querySelector("path");
+  // Draw the arc from the newest text to where its message lands, in the band's own pixels.
+  // Its height follows its width, like the arc in Hop's logo, so it never stretches into a spike.
+  const layout = () => {
+    const R = relay.getBoundingClientRect(), H = hop.getBoundingClientRect();
+    const box = (el) => { const b = el.getBoundingClientRect(); return { l: b.left - R.left, r: b.right - R.left, t: b.top - R.top, b: b.bottom - R.top }; };
+    const from = box(inbox.firstElementChild || inbox), to = box(chat);
+    let d;
+    if (stacked.matches) {
+      // Stacked: from under the texts, down across the seam, bulging right.
+      const x = R.width * .62, y0 = box(inbox).b + 8, y1 = H.bottom - R.top + 10, seam = (H.top + H.bottom) / 2 - R.top;
+      d = `M${x} ${y0} Q${x + (y1 - y0) * .6} ${(y0 + y1) / 2} ${x} ${y1}`;
+      grad.setAttribute("x1", 0); grad.setAttribute("x2", 0); grad.setAttribute("y1", seam - .5); grad.setAttribute("y2", seam + .5);
+    } else {
+      // Side by side: from the text's edge, over the seam, to the edge of the newest message.
+      const x0 = from.r + 12, y0 = (from.t + from.b) / 2, x1 = to.l - 12, y1 = to.b - 42, seam = (H.left + H.right) / 2 - R.left;
+      const lift = (x1 - x0) * .6;
+      d = `M${x0} ${y0} Q${(x0 + x1) / 2} ${Math.min(y0, y1) - lift} ${x1} ${y1}`;
+      grad.setAttribute("y1", 0); grad.setAttribute("y2", 0); grad.setAttribute("x1", seam - .5); grad.setAttribute("x2", seam + .5);
+    }
+    arcPath.setAttribute("d", d);
   };
   const pointAt = (f) => {
-    const path = activePath();
-    const p = path.getPointAtLength(path.getTotalLength() * f);
-    const m = path.getScreenCTM(), lm = layer.getScreenCTM();
-    if (!m || !lm) return { x: 0, y: 0 };
-    const pt = new DOMPoint(p.x, p.y).matrixTransform(m).matrixTransform(lm.inverse());
-    return { x: pt.x, y: pt.y };
+    if (!arcPath.getAttribute("d")) layout();
+    const p = arcPath.getPointAtLength(arcPath.getTotalLength() * f);
+    return { x: p.x, y: p.y };
   };
   const place = (f) => { const p = pointAt(f); dot.setAttribute("cx", p.x); dot.setAttribute("cy", p.y); return p; };
 
@@ -1046,7 +1053,7 @@ Your OTP for login is 482913. It expires in 5 minutes.<span class="meta">12:41<s
   };
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
-  // Without motion: the first two texts, already forwarded.
+  // The opening scene, and the whole scene without motion: the first two texts, already forwarded.
   const staticScene = () => {
     inbox.textContent = ""; chat.textContent = "";
     texts.slice(0, 2).forEach((t, i) => { const n = notif(t, i ? "now" : "1 min ago"); if (!i) n.classList.add("old"); inbox.prepend(n); chat.append(bubble(t, clock(1 - i))); });
@@ -1054,9 +1061,10 @@ Your OTP for login is 482913. It expires in 5 minutes.<span class="meta">12:41<s
     setStatus("sent", "Sent automatically");
   };
 
-  if (reduce) { requestAnimationFrame(staticScene); addEventListener("resize", () => place(1)); return; }
+  if (reduce) { requestAnimationFrame(() => { staticScene(); layout(); place(1); }); addEventListener("resize", () => { layout(); place(1); }); return; }
 
-  let i = 0, running = false, visible = false, paused = false, fresh = true;
+  // Start from the two texts already forwarded, then carry on with the third.
+  let i = 2, running = false, visible = false, paused = false;
   const go = () => { if (visible && !paused && !document.hidden && !running) loop(); };
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; go(); }, { threshold: .2 })
     .observe(document.querySelector(".relay"));
@@ -1070,21 +1078,22 @@ Your OTP for login is 482913. It expires in 5 minutes.<span class="meta">12:41<s
     pauseBtn.textContent = paused ? "Play" : "Pause";
     go();
   });
-  addEventListener("resize", () => place(dot.classList.contains("landed") ? 1 : 0));
-  requestAnimationFrame(() => place(1));
+  addEventListener("resize", () => { layout(); place(dot.classList.contains("landed") ? 1 : 0); });
+  requestAnimationFrame(() => { staticScene(); layout(); place(1); });
 
   async function loop() {
     running = true;
-    // The page ships with a static frame for when scripts don't run; start from empty.
-    if (fresh) { fresh = false; inbox.textContent = ""; chat.textContent = ""; }
     while (visible && !paused && !document.hidden) {
       const t = texts[i % texts.length];
       // A text arrives.
       inbox.querySelectorAll(".notif").forEach((n) => { n.classList.add("old"); n.querySelector(".notif-head span").textContent = "1 min ago"; });
       const n = notif(t, "now"); n.classList.add("enter"); inbox.prepend(n); settle(n); trim(inbox, 2, "lastElementChild");
       setStatus("", "New text from " + t.from);
-      place(0); dot.classList.remove("landed");
-      await wait(1100);
+      dot.classList.remove("landed");
+      await wait(450);
+      // Once the new text has settled, aim the arc from it.
+      layout(); place(0);
+      await wait(650);
       // It hops.
       setStatus("moving", "Opening the chat and tapping Send");
       await fly(1000);
