@@ -103,6 +103,15 @@ private val RelayType = Typography(
     ),
 )
 
+/**
+ * Urdu and Arabic are joined scripts: tracking breaks the joins and makes Android measure the
+ * line too wide, and their tall letterforms need more line height than the Latin display face.
+ */
+private val JoinedScriptType = RelayType.copy(
+    displaySmall = RelayType.displaySmall.copy(letterSpacing = 0.em, lineHeight = 56.sp),
+    headlineMedium = RelayType.headlineMedium.copy(letterSpacing = 0.em, lineHeight = 44.sp),
+)
+
 @Composable
 fun RelayTheme(content: @Composable () -> Unit) {
     val dark = isSystemInDarkTheme()
@@ -149,7 +158,9 @@ fun RelayTheme(content: @Composable () -> Unit) {
         LocalRelayColors provides r,
         LocalReduceMotion provides reduceMotion,
     ) {
-        MaterialTheme(colorScheme = scheme, typography = RelayType) {
+        val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0].language
+        val type = if (language in setOf("ur", "ar", "fa")) JoinedScriptType else RelayType
+        MaterialTheme(colorScheme = scheme, typography = type) {
             // Surface sets the default text/icon colour (onBackground) for everything below.
             androidx.compose.material3.Surface(color = scheme.background, content = content)
         }

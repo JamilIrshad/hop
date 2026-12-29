@@ -277,9 +277,11 @@ private fun HistoryRow(
     val label = if (showRecipient && entry.to.isNotEmpty() && entry.status != Status.SKIPPED) {
         stringResource(R.string.status_to, status, Setup.displayNumber(entry.to))
     } else status
+    // Isolated so a sender like "+44 7700 900456" keeps its order inside Urdu or Arabic text.
+    val from = "\u2068${entry.from}\u2069" // FIRST STRONG ISOLATE ... POP DIRECTIONAL ISOLATE
     val title = when (entry.kind) {
-        Kind.CALL -> stringResource(R.string.history_missed_call, entry.from)
-        else -> entry.from
+        Kind.CALL -> stringResource(R.string.history_missed_call, from)
+        else -> from
     }
     val body = when (entry.kind) {
         Kind.CALL -> stringResource(R.string.history_missed_call_body)
@@ -310,9 +312,17 @@ private fun HistoryRow(
                         color = r.muted,
                     )
                 }
+                // The text keeps its own direction (an English SMS reads left to right even in the
+                // Urdu layout) but stays aligned with the rest of the row.
+                val rtl = androidx.compose.ui.platform.LocalLayoutDirection.current ==
+                    androidx.compose.ui.unit.LayoutDirection.Rtl
                 Text(
                     body,
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = MaterialTheme.typography.bodyMedium.copy(
+                        textDirection = androidx.compose.ui.text.style.TextDirection.Content,
+                        textAlign = if (rtl) androidx.compose.ui.text.style.TextAlign.Right
+                        else androidx.compose.ui.text.style.TextAlign.Left,
+                    ),
                     color = r.muted,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,

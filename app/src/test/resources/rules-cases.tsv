@@ -1,0 +1,53 @@
+# Shared cases for Rules.kt (RulesCasesTest) and site/assets/rules.js (tools/rules-parity.mjs).
+# Columns are tab-separated. Lists use |. \n means a line break. In code rows, - means no code.
+# code	<text>	<expected code>
+# match	<from>	<senders>	<true|false>
+# allows	<ALL|CODES|ONLY|EXCEPT>	<senders>	<keywords>	<from>	<body>	<isApp>	<true|false>
+# compose	<header>	<body>	<code or ->	<expected>
+code	Your verification code is 482913. It expires in 5 minutes.	482913
+code	4821 is your OTP for login. Do not share it.	4821
+code	Use code 123-456 to sign in	123456
+code	Your Google verification code: G-998877	998877
+code	G-482913 is your Google verification code.	482913
+code	PIN: 55120	55120
+code	Rs 25000 debited from A/c 4402. OTP 731905 valid for 10 min.	731905
+code	PKR 2,000 paid. Your OTP was 556677.	556677
+code	Dear Customer, your one-time password for transaction of PKR 15,250.00 at DARAZ is 839201. Do not share it with anyone.	839201
+code	Your WhatsApp code: 123-456. Don't share this code with others	123456
+code	Your Uber code: 5521. Never share this code.	5521
+code	Your account ending 4402 was debited. OTP 9031	9031
+code	Balance: 12000. Your code is 3344	3344
+code	آپ کا کوڈ 7731 ہے	7731
+code	رمز التحقق الخاص بك هو 650912	650912
+code	Your parcel 88231 is out for delivery today.	-
+code	Reminder: check-up on Thursday at 10:30 am.	-
+code	Your code expires in 2026. Amount Rs 5000 paid.	-
+code	Verification due at 10:30, balance 12.500	-
+code	Your order #48213 is confirmed. Verify your email to track it.	-
+code	Running 10 minutes late, start without me.	-
+match	MyBank	mybank	true
+match	AD-MYBANK	MyBank	true
+match	+923001234567	0300 1234567	true
+match	+923001234567	0300 7654321	false
+match	Parcel	MyBank	false
+match	Parcel	| 	false
+match	JAZZ-INFO	Jazz	true
+match	8558	8558	true
+match	+92 300 1234567	923001234567	true
+match	HBL	MyBank|HBL	true
+allows	ALL			X	Out for delivery	false	true
+allows	CODES			X	Your OTP is 482913	false	true
+allows	CODES			X	Out for delivery	false	false
+allows	ONLY	MyBank		MyBank	Out for delivery	false	true
+allows	ONLY	MyBank		Parcel	Out for delivery	false	false
+allows	EXCEPT	MyBank		MyBank	Out for delivery	false	false
+allows	EXCEPT	MyBank		Parcel	Out for delivery	false	true
+allows	ONLY	MyBank		Shop	Out for delivery	true	true
+allows	ALL		debited| credited 	Bank	Rs 500 DEBITED from your account	false	true
+allows	ALL		debited| credited 	Bank	Your statement is ready	false	false
+allows	ALL		| 	Bank	anything	false	true
+allows	ONLY	HBL	debited	HBL	PKR 500 credited	false	false
+allows	EXCEPT	Daraz|Promo		DARAZ	Mega sale today only	false	false
+compose	SMS from MyBank:	Code 482913	482913	🔑 482913\nSMS from MyBank:\nCode 482913
+compose	SMS from Parcel:	On its way	-	SMS from Parcel:\nOn its way
+compose	📞 Missed call from X		-	📞 Missed call from X

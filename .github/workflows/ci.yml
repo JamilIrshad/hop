@@ -22,6 +22,11 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v5
 
+      - name: Check the website, and that its demo matches the app's rules
+        run: |
+          node tools/site-check.mjs
+          node tools/rules-parity.mjs
+
       - name: Test, lint and build
         run: ./gradlew testDebugUnitTest lintDebug assembleDebug --no-daemon
 

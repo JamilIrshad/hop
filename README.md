@@ -14,11 +14,13 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.png" width="250" alt="Home screen: forwarding is on" />
+  <img src="docs/screenshots/home.png" width="200" alt="Home screen: forwarding is on, with recent forwards" />
   &nbsp;
-  <img src="docs/screenshots/home-history.png" width="250" alt="Recent forwards and what happened to each" />
+  <img src="docs/screenshots/settings.png" width="200" alt="Settings: chats to send to and filters" />
   &nbsp;
-  <img src="docs/screenshots/home-dark.png" width="250" alt="Home screen in dark theme" />
+  <img src="docs/screenshots/home-dark.png" width="200" alt="Home screen in dark theme" />
+  &nbsp;
+  <img src="docs/screenshots/urdu.png" width="200" alt="Home screen in Urdu" />
 </p>
 
 ---
@@ -70,6 +72,8 @@ The first launch walks you through it in four steps.
   <img src="docs/screenshots/onboarding-number.png" width="200" alt="Choose where texts go" />
   &nbsp;
   <img src="docs/screenshots/onboarding-permissions.png" width="200" alt="Permission checklist that ticks itself off" />
+  &nbsp;
+  <img src="docs/screenshots/onboarding-test.png" width="200" alt="Send a test message" />
 </p>
 
 1. **Install.** Download `Hop-<version>.apk` from [Releases](../../releases/latest) and open it on the phone. Allow installs from your browser or file manager if asked.
