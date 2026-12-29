@@ -5,15 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hop: privacy policy</title>
 <meta name="description" content="What Hop does with your texts and notifications: everything stays on your phone, except the messages it sends to the WhatsApp chats you choose.">
-<link rel="icon" href="assets/icon.png">
+<link rel="canonical" href="https://jamilirshad.github.io/hop/privacy.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: "Bricolage"; src: url("assets/bricolage.ttf") format("truetype"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Bricolage"; src: url("assets/bricolage.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
 :root { --paper: #F2F4F6; --surface: #fff; --ink: #14213D; --muted: #5E6B7A; --line: #D9DEE5; --wa: #0E7C66; }
 @media (prefers-color-scheme: dark) { :root { --paper: #0E1626; --surface: #17223A; --ink: #E8EDF5; --muted: #93A0B4; --line: #26324A; --wa: #3CC3A1; } }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--paper); color: var(--ink); font-family: "Bricolage", system-ui, sans-serif; font-variation-settings: "opsz" 14; font-size: 18px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 main { max-width: 720px; margin: 0 auto; padding: 32px 24px 80px; }
 a { color: var(--wa); }
+.skip { position: absolute; left: 16px; top: -64px; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px; font-weight: 650; text-decoration: none; }
+.skip:focus { top: 12px; }
 :focus-visible { outline: 3px solid var(--wa); outline-offset: 3px; border-radius: 6px; }
 .back { display: inline-flex; align-items: center; min-height: 44px; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 24px; letter-spacing: -.03em; font-variation-settings: "opsz" 48; }
 .back svg { width: 36px; height: 22px; }
@@ -31,7 +36,8 @@ footer { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
 </style>
 </head>
 <body>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
   <a class="back" href="index.html" aria-label="Back to the Hop home page">
     <svg viewBox="0 0 68 42" aria-hidden="true">
       <path d="M10 26 Q31 -16 52 26" fill="none" stroke="#7D8A9B" stroke-width="6" stroke-linecap="round"/>

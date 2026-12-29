@@ -4,18 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hop: your texts, delivered to WhatsApp</title>
-<meta name="description" content="Hop forwards every SMS your Android phone receives to WhatsApp, sent from your own WhatsApp account. No servers, no accounts, no internet permission.">
+<meta name="description" content="Hop is a free Android app that forwards your SMS, one-time codes and chosen app notifications to WhatsApp, sent from your own WhatsApp account. No servers, no accounts, no internet permission.">
 <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1626" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/icon.png">
+<link rel="canonical" href="https://jamilirshad.github.io/hop/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hop">
+<meta property="og:url" content="https://jamilirshad.github.io/hop/">
+<meta property="og:title" content="Hop: your texts, delivered to WhatsApp">
+<meta property="og:description" content="A free Android app that forwards your SMS, one-time codes and app notifications to WhatsApp, from your own phone. No servers, no accounts.">
+<meta property="og:image" content="https://jamilirshad.github.io/hop/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Hop on a phone, with a forwarded sign-in code shown as a WhatsApp message">
+<meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add("js")</script>
-<link rel="preload" href="assets/bricolage.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://api.github.com" crossorigin>
 <style>
 @font-face {
   font-family: "Bricolage";
-  src: url("assets/bricolage.ttf") format("truetype");
-  font-weight: 200 800;
-  font-stretch: 75% 100%;
+  src: url("assets/bricolage.woff2") format("woff2");
+  font-weight: 400 800;
   font-display: swap;
 }
 
@@ -30,6 +43,8 @@
   --sms-soft: #FBEBD5;
   --wa: #0E7C66;
   --wa-soft: #D6EEE8;
+  --wa-ink: #0A6B58;   /* teal text on --wa-soft: 5.3:1 */
+  --meta: #56636F;     /* small grey text on --wa-soft: 5.1:1 */
   --warn: #B5452F;
   --arc: #7D8A9B;
   --shadow: 0 1px 2px rgba(20, 33, 61, .06), 0 8px 24px -6px rgba(20, 33, 61, .12), 0 24px 48px -24px rgba(20, 33, 61, .18);
@@ -49,6 +64,8 @@
     --sms-soft: #3A2C17;
     --wa: #3CC3A1;
     --wa-soft: #123A32;
+    --wa-ink: #3CC3A1;
+    --meta: #93A0B4;
     --warn: #F08D74;
     --arc: #5E6B7A;
     --shadow: 0 1px 2px rgba(0, 0, 0, .3), 0 12px 32px -8px rgba(0, 0, 0, .5);
@@ -74,6 +91,8 @@ a { color: inherit; }
 :focus-visible { outline: 3px solid var(--wa); outline-offset: 3px; border-radius: 8px; }
 
 .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+.skip { position: absolute; left: 16px; top: -64px; z-index: 20; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 10px; font-weight: 650; text-decoration: none; transition: top 160ms var(--ease); }
+.skip:focus { top: 12px; }
 
 h1, h2, h3 { margin: 0; font-variation-settings: "opsz" 96; letter-spacing: -.02em; text-wrap: balance; }
 h1 { font-size: clamp(48px, 8.4vw, 104px); line-height: .96; font-weight: 800; letter-spacing: -.025em; }
@@ -126,6 +145,7 @@ p { margin: 0; text-wrap: pretty; }
 .hero .lede { margin-top: 28px; }
 .hero-actions { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .hero-note { margin-top: 18px; font-size: 15px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.hero-note a { color: inherit; text-underline-offset: 3px; }
 
 /* The relay: a text arrives, hops, and lands in WhatsApp. */
 .relay {
@@ -169,7 +189,7 @@ p { margin: 0; text-wrap: pretty; }
 
 .chat { padding: 0; overflow: hidden; grid-template-rows: auto 1fr; align-content: stretch; gap: 0; }
 .chat-head { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
-.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--wa-soft); color: var(--wa); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--wa-soft); color: var(--wa-ink); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
 .chat-head b { display: block; font-weight: 650; font-size: 16px; line-height: 1.2; }
 .chat-head span { font-size: 13.5px; color: var(--muted); }
 .chat-body { padding: 14px 14px 16px; display: grid; gap: 10px; align-content: end; min-height: 240px; }
@@ -183,7 +203,7 @@ p { margin: 0; text-wrap: pretty; }
   transform-origin: 100% 100%;
 }
 .bubble.enter { opacity: 0; transform: translateY(8px) scale(.96); filter: blur(4px); }
-.bubble .meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 2px; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.bubble .meta { display: flex; justify-content: flex-end; align-items: center; gap: 4px; margin-top: 2px; font-size: 12.5px; color: var(--meta); font-variant-numeric: tabular-nums; }
 .bubble .meta svg { width: 16px; height: 16px; color: var(--wa); }
 .bubble code { font-family: inherit; font-weight: 700; letter-spacing: .04em; }
 
@@ -239,10 +259,68 @@ section { padding: 112px 0 0; }
   .outcome p { grid-column: 2; }
 }
 
+/* Try it */
+.lab { margin-top: 56px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.lab-in { display: grid; gap: 22px; }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.presets button {
+  font: inherit; font-size: 15.5px; font-weight: 600; min-height: 40px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer;
+  transition-property: background-color, border-color, color, transform; transition-duration: 160ms; transition-timing-function: var(--ease);
+}
+.presets button:hover { border-color: var(--muted); }
+.presets button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.presets button:active { transform: scale(.96); }
+.field { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.field[hidden] { display: none; }
+.field > span, .field legend { font-size: 15px; font-weight: 650; padding: 0; }
+.field small { font-weight: 500; color: var(--muted); margin-left: 6px; }
+.field input, .field textarea {
+  font: inherit; font-size: 17px; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; width: 100%;
+  transition-property: border-color, box-shadow; transition-duration: 150ms; transition-timing-function: var(--ease);
+}
+.field input::placeholder { color: color-mix(in srgb, var(--muted) 70%, transparent); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--wa); box-shadow: 0 0 0 3px color-mix(in srgb, var(--wa) 22%, transparent); }
+.field textarea { min-height: 96px; line-height: 1.45; resize: vertical; }
+.seg { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+.seg label { position: relative; display: grid; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg span {
+  display: grid; place-items: center; min-height: 42px; padding: 4px 8px; border-radius: 10px;
+  font-size: 15px; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.15;
+  transition-property: background-color, color; transition-duration: 160ms; transition-timing-function: var(--ease);
+}
+.seg label:hover span { color: var(--ink); }
+.seg input:checked + span { background: var(--wa-soft); color: var(--wa-ink); }
+.seg input:focus-visible + span { outline: 3px solid var(--wa); outline-offset: 1px; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 40px; font-size: 16px; font-weight: 600; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin: 0; accent-color: var(--wa); }
+.lab-out { position: sticky; top: 96px; display: grid; gap: 14px; }
+.lab-chat { min-height: 280px; }
+.lab-chat .bubble { max-width: 96%; }
+.bubble .code-line { display: block; font-weight: 700; letter-spacing: .04em; margin-bottom: 2px; }
+.skipped { justify-self: center; align-self: center; padding: 8px 16px; border-radius: 999px; background: var(--paper); color: var(--muted); font-size: 14.5px; text-align: center; }
+.lab-why { display: flex; gap: 10px; align-items: baseline; min-height: 3.1em; font-size: 15.5px; color: var(--muted); }
+.lab-why i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--wa); transform: translateY(-1px); }
+.lab-why.no i { background: var(--muted); }
+.lab-why b { color: var(--ink); font-weight: 650; }
+@media (max-width: 820px) {
+  /* One column: the chat sits right under the examples, so edits show their result in view. */
+  .lab { display: flex; flex-direction: column; align-items: stretch; gap: 22px; }
+  .lab-in { display: contents; }
+  .presets { order: 1; }
+  .lab-out { order: 2; position: static; margin-bottom: 6px; }
+  .lab-in > :not(.presets) { order: 3; }
+  .lab-chat { min-height: 0; }
+  .seg { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* Screens */
-.screens { margin-top: 56px; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto auto; gap: 0 28px; }
+.screens { margin-top: 56px; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: auto auto; gap: 0 24px; }
+.screens:focus-visible { outline-offset: 6px; border-radius: 30px; }
 .screens figure { margin: 0; display: grid; grid-row: span 2; grid-template-rows: subgrid; }
-.screens .shot { align-self: center; }
+.screens picture { display: block; align-self: start; }
 .shot {
   border-radius: 30px; overflow: hidden;
   box-shadow: var(--shadow);
@@ -253,7 +331,7 @@ section { padding: 112px 0 0; }
 .screens figcaption { margin-top: 18px; color: var(--muted); font-size: 16px; }
 .screens figcaption b { display: block; color: var(--ink); font-weight: 650; font-size: 18px; margin-bottom: 2px; }
 @media (max-width: 820px) {
-  .screens { grid-template-columns: repeat(3, min(72%, 280px)); overflow-x: auto; scroll-snap-type: x mandatory; margin-left: -24px; margin-right: -24px; padding: 8px 24px 24px; gap: 18px; }
+  .screens { grid-template-columns: repeat(4, min(72%, 280px)); overflow-x: auto; scroll-snap-type: x mandatory; margin-left: -24px; margin-right: -24px; padding: 8px 24px 24px; gap: 18px; }
   .screens figure { scroll-snap-align: center; }
 }
 
@@ -328,13 +406,15 @@ section { padding: 112px 0 0; }
 }
 .copy { border: 0; border-radius: 14px; padding: 0 14px; min-width: 64px; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; background: color-mix(in srgb, currentColor 14%, transparent); color: inherit; transition: transform 160ms var(--ease); }
 .copy:active { transform: scale(.96); }
+.whats-new { margin-top: 28px; max-width: 30em; font-size: 15.5px; color: color-mix(in srgb, currentColor 72%, transparent); }
+.whats-new a { color: inherit; font-weight: 650; text-underline-offset: 3px; }
 @media (max-width: 820px) { .get-card { grid-template-columns: 1fr; padding: 44px 26px; gap: 32px; border-radius: 30px; } }
 
 footer { padding: 48px 0 56px; color: var(--muted); font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
 footer p { max-width: 36em; }
+footer p:last-child { display: flex; flex-wrap: wrap; column-gap: 18px; }
 footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
-footer a + a { margin-left: 18px; }
 
 /* Section reveal: once, small lift. */
 .js .reveal { opacity: 0; transform: translateY(14px); transition-property: opacity, transform; transition-duration: 600ms; transition-timing-function: var(--ease); }
@@ -344,6 +424,127 @@ footer a + a { margin-left: 18px; }
   .notif, .bubble { transition: none; }
 }
 </style>
+<script type="application/ld+json">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Hop",
+  "description": "Forwards incoming SMS, one-time codes and chosen app notifications to WhatsApp, sent from your own WhatsApp on the same phone.",
+  "operatingSystem": "Android 8.0 or newer",
+  "applicationCategory": "UtilitiesApplication",
+  "softwareVersion": "2.3",
+  "url": "https://jamilirshad.github.io/hop/",
+  "downloadUrl": "https://github.com/JamilIrshad/hop/releases/latest",
+  "image": "https://jamilirshad.github.io/hop/icon-512.png",
+  "screenshot": "https://jamilirshad.github.io/hop/assets/screens/home.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": "0",
+   "priceCurrency": "USD"
+  },
+  "inLanguage": [
+   "en",
+   "ur",
+   "ar"
+  ]
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+   {
+    "@type": "Question",
+    "name": "What do I need?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "An Android phone running Android 8 or newer, with WhatsApp or WhatsApp Business installed and signed in. The phone that receives the texts is the one Hop runs on. The chat you forward to can be on any device."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can I forward texts to my own number?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes. Enter your own number and the texts land in your \"message yourself\" chat. This is handy when the SIM sits in a spare phone at home."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "What happens when the phone is locked?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Android doesn't let any app act behind a PIN, pattern or fingerprint lock. Texts that arrive while locked wait in Hop's queue and go out as soon as the phone is unlocked. You can also send one right away from its notification."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Will I see WhatsApp open?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Yes, for about a second. Hop opens the chat, taps Send, then takes you back to what you were doing."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Why isn't Hop on Google Play?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Google Play only lets default SMS apps receive texts this way. Hop is installed from its APK instead, and every release is signed with the same key so you can check it's genuine."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "I have a Xiaomi, Redmi or POCO phone.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "These phones block apps from opening other apps in the background. Setup shows an extra item for \"Display pop-up windows while running in the background\" and opens the right screen. After an update, check that Hop auto-send is still on: the home screen will tell you if it isn't."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Hop stopped forwarding after a while.",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Some phones close apps in the background to save battery, even when Hop is allowed to run. Open Hop: the home screen lists anything that got switched off. On Oppo, realme, OnePlus, Samsung, Vivo, Huawei and Honor phones, setup also shows the extra battery switch to change in App info."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Can Hop forward codes from app notifications?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Not on Android 15 and newer. Android hides notifications that contain a one-time code from apps like Hop, so those are skipped. Codes that arrive by SMS are forwarded as usual."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "How do I update Hop?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "Download the new APK and open it. It installs over the old version and keeps your settings, because every release is signed with the same key."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does WhatsApp allow this?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "WhatsApp's terms don't allow automated messaging. Hop sends only the texts your own phone receives, to chats you choose, from your own account. Keep it to personal use."
+    }
+   },
+   {
+    "@type": "Question",
+    "name": "Does it cost anything?",
+    "acceptedAnswer": {
+     "@type": "Answer",
+     "text": "No. Hop is free and has no ads. Forwarded texts are ordinary WhatsApp messages, so they use a little mobile data or Wi-Fi like any other message."
+    }
+   }
+  ]
+ }
+]
+</script>
 </head>
 <body>
 
@@ -361,21 +562,22 @@ footer a + a { margin-left: 18px; }
   </defs>
 </svg>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Hop home"><svg aria-hidden="true"><use href="#mark"/></svg>Hop</a>
     <nav aria-label="Main">
       <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
       <a href="#features">Features</a>
       <a href="#privacy">Privacy</a>
-      <a href="#setup">Setup</a>
       <a href="#questions">Questions</a>
       <a class="btn btn-primary" href="#download">Download</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <!-- Hero -->
   <div class="hero">
     <div class="wrap">
@@ -385,7 +587,7 @@ footer a + a { margin-left: 18px; }
         <a class="btn btn-primary" href="#download"><svg aria-hidden="true"><use href="#down"/></svg>Download for Android</a>
         <a class="btn btn-quiet" href="#how">See how it works</a>
       </div>
-      <p class="hero-note">Free. Android 8 or newer. 1.7 MB.</p>
+      <p class="hero-note">Free, with the <a href="https://github.com/JamilIrshad/hop">source on GitHub</a>. Android 8 or newer. <span data-release="size">1.6 MB</span>.</p>
 
       <div class="relay" aria-label="Example: a text arrives on the phone and Hop sends it to a WhatsApp chat">
         <div class="relay-col">
@@ -452,25 +654,75 @@ footer a + a { margin-left: 18px; }
     </div>
   </section>
 
+
+  <!-- Try it -->
+  <section id="try">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <h2>Try it on a text of your own.</h2>
+        <p class="lede">Paste a message or pick an example, and see exactly what lands in WhatsApp. It runs the app's own rules, here in your browser. Nothing you type leaves this page.</p>
+      </div>
+      <div class="lab reveal">
+        <form class="lab-in" id="lab" autocomplete="off">
+          <div class="presets" role="group" aria-label="Example texts">
+            <button type="button" data-from="MyBank" data-body="Your verification code is 482913. It expires in 5 minutes. Never share it." aria-pressed="true">Code</button>
+            <button type="button" data-from="HBL" data-body="PKR 15,250.00 spent on your card ending 4402 at DARAZ. Not you? Call 111-111-425.">Payment</button>
+            <button type="button" data-from="Parcel Post" data-body="Your parcel is out for delivery today between 2 and 6 pm.">Parcel</button>
+            <button type="button" data-from="Daraz" data-body="Mega sale! Up to 70% off, today only.">Sale</button>
+            <button type="button" data-from="JazzCash" data-body="آپ کا JazzCash کوڈ 7731 ہے۔ یہ کسی کو نہ بتائیں۔">Urdu</button>
+          </div>
+          <label class="field"><span>From</span><input id="labFrom" value="MyBank" spellcheck="false" dir="auto"></label>
+          <label class="field"><span>Text</span><textarea id="labBody" rows="3" dir="auto">Your verification code is 482913. It expires in 5 minutes. Never share it.</textarea></label>
+          <fieldset class="field">
+            <legend>What to forward</legend>
+            <div class="seg">
+              <label><input type="radio" name="mode" value="ALL" checked><span>Every text</span></label>
+              <label><input type="radio" name="mode" value="CODES"><span>Only codes</span></label>
+              <label><input type="radio" name="mode" value="ONLY"><span>Only from</span></label>
+              <label><input type="radio" name="mode" value="EXCEPT"><span>All except</span></label>
+            </div>
+          </fieldset>
+          <label class="field" id="labSendersField" hidden><span>Senders <small>separate with commas</small></span><input id="labSenders" value="Daraz, Promo" spellcheck="false"></label>
+          <label class="field"><span>Only if the text contains <small>optional, separate with commas</small></span><input id="labWords" placeholder="debited, credited" spellcheck="false"></label>
+          <label class="check"><input type="checkbox" id="labCode" checked><span>Put codes on their own line</span></label>
+        </form>
+        <div class="lab-out">
+          <div class="phone-card chat">
+            <div class="chat-head">
+              <div class="avatar" aria-hidden="true">SA</div>
+              <div><b>Sara (spare phone)</b><span>Texts forwarded by Hop</span></div>
+            </div>
+            <div class="chat-body lab-chat" id="labChat" aria-live="polite"></div>
+          </div>
+          <p class="lab-why" id="labWhy" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Screens -->
   <section id="screens">
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>One switch, and a record of every text.</h2>
-        <p class="lede">The home screen tells you whether forwarding is on and what happened to each text. If a setting gets switched off, it says which and takes you there.</p>
+        <p class="lede">The home screen tells you whether forwarding is on and what happened to each text. If a setting gets switched off, it says which one and takes you there.</p>
       </div>
-      <div class="screens">
+      <div class="screens" role="region" aria-label="App screenshots" tabindex="0">
         <figure class="reveal">
-          <img class="shot" src="assets/home.png" width="540" height="1080" alt="Hop home screen: Forwarding is on, with a switch and recent forwards" loading="lazy">
-          <figcaption><b>Forwarding at a glance</b>Turn it on or off with one switch.</figcaption>
+          <picture><source type="image/avif" srcset="assets/screens/home.avif"><img class="shot" src="assets/screens/home.webp" width="720" height="1440" alt="Hop home screen: forwarding is on, with a list of recent forwards including a sign-in code, an app notification, a missed call and a text skipped by the filter" loading="lazy" decoding="async"></picture>
+          <figcaption><b>Forwarding at a glance</b>Every text, notification and missed call, and what happened to each.</figcaption>
         </figure>
         <figure class="reveal">
-          <img class="shot" src="assets/home-history.png" width="540" height="885" alt="List of recent forwards, each marked sent automatically, waiting for unlock or needs your tap" loading="lazy">
-          <figcaption><b>Every text accounted for</b>See what went and what's waiting, and send a stuck one with a tap.</figcaption>
+          <picture><source type="image/avif" srcset="assets/screens/settings.avif"><img class="shot" src="assets/screens/settings.webp" width="720" height="1440" alt="Settings: two WhatsApp numbers to send to, and a filter that forwards every text except those from Daraz and Promo" loading="lazy" decoding="async"></picture>
+          <figcaption><b>Settings in one place</b>Chats to send to, filters, the code line and alerts.</figcaption>
         </figure>
         <figure class="reveal">
-          <img class="shot" src="assets/home-dark.png" width="540" height="1080" alt="Hop home screen in the dark theme" loading="lazy">
+          <picture><source type="image/avif" srcset="assets/screens/dark.avif"><img class="shot" src="assets/screens/dark.webp" width="720" height="1440" alt="Hop home screen in the dark theme" loading="lazy" decoding="async"></picture>
           <figcaption><b>Light and dark</b>Follows your phone's theme.</figcaption>
+        </figure>
+        <figure class="reveal">
+          <picture><source type="image/avif" srcset="assets/screens/urdu.avif"><img class="shot" src="assets/screens/urdu.webp" width="720" height="1440" alt="Hop home screen in Urdu, laid out right to left" loading="lazy" decoding="async"></picture>
+          <figcaption><b>Urdu and Arabic</b>Right to left, with numbers kept the right way round.</figcaption>
         </figure>
       </div>
     </div>
@@ -538,14 +790,14 @@ footer a + a { margin-left: 18px; }
         <ol id="setupSteps" class="reveal">
           <li class="on" data-shot="0"><b>Install the APK</b><span>Download Hop below and open it on the phone that has the SIM.</span></li>
           <li data-shot="1"><b>Choose where texts go</b><span>Enter a WhatsApp number with its country code. It can be your own.</span></li>
-          <li data-shot="2"><b>Allow a few permissions</b><span>Turn on Hop auto-send in Accessibility. Xiaomi phones need one extra switch, and Hop shows you where.</span></li>
+          <li data-shot="2"><b>Allow a few permissions</b><span>Turn on Hop auto-send in Accessibility. Phones from Xiaomi, Oppo, Samsung, Vivo and Huawei need an extra switch, and Hop shows you where.</span></li>
           <li data-shot="3"><b>Send a test</b><span>Hop sends a test message to the chat and shows you whether it worked.</span></li>
         </ol>
-        <div class="setup-shot reveal" aria-live="polite">
-          <img class="shot on" src="assets/onboarding-welcome.png" width="540" height="1080" alt="Hop welcome screen" loading="lazy">
-          <img class="shot" src="assets/onboarding-number.png" width="540" height="1080" alt="Choosing the WhatsApp number texts go to" loading="lazy">
-          <img class="shot" src="assets/onboarding-permissions.png" width="540" height="1080" alt="Permission checklist that ticks itself off" loading="lazy">
-          <img class="shot" src="assets/home.png" width="540" height="1080" alt="Hop home screen after setup" loading="lazy">
+        <div class="setup-shot reveal">
+          <picture><source type="image/avif" srcset="assets/screens/welcome.avif"><img class="shot on" src="assets/screens/welcome.webp" width="720" height="1440" alt="Hop welcome screen" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/screens/number.avif"><img class="shot" src="assets/screens/number.webp" width="720" height="1440" alt="Choosing the WhatsApp number texts go to" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/screens/permissions.avif"><img class="shot" src="assets/screens/permissions.webp" width="720" height="1440" alt="Permission checklist, every item ticked" loading="lazy" decoding="async"></picture>
+          <picture><source type="image/avif" srcset="assets/screens/test.avif"><img class="shot" src="assets/screens/test.webp" width="720" height="1440" alt="Sending a test message" loading="lazy" decoding="async"></picture>
         </div>
       </div>
     </div>
@@ -568,6 +820,12 @@ footer a + a { margin-left: 18px; }
           <div class="ans"><p>Google Play only lets default SMS apps receive texts this way. Hop is installed from its APK instead, and every release is signed with the same key so you can check it's genuine.</p></div></details>
         <details><summary>I have a Xiaomi, Redmi or POCO phone.<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="ans"><p>These phones block apps from opening other apps in the background. Setup shows an extra item for "Display pop-up windows while running in the background" and opens the right screen. After an update, check that Hop auto-send is still on: the home screen will tell you if it isn't.</p></div></details>
+        <details><summary>Hop stopped forwarding after a while.<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="ans"><p>Some phones close apps in the background to save battery, even when Hop is allowed to run. Open Hop: the home screen lists anything that got switched off. On Oppo, realme, OnePlus, Samsung, Vivo, Huawei and Honor phones, setup also shows the extra battery switch to change in App info.</p></div></details>
+        <details><summary>Can Hop forward codes from app notifications?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="ans"><p>Not on Android 15 and newer. Android hides notifications that contain a one-time code from apps like Hop, so those are skipped. Codes that arrive by SMS are forwarded as usual.</p></div></details>
+        <details><summary>How do I update Hop?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="ans"><p>Download the new APK and open it. It installs over the old version and keeps your settings, because every release is signed with the same key.</p></div></details>
         <details><summary>Does WhatsApp allow this?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="ans"><p>WhatsApp's terms don't allow automated messaging. Hop sends only the texts your own phone receives, to chats you choose, from your own account. Keep it to personal use.</p></div></details>
         <details><summary>Does it cost anything?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
@@ -582,12 +840,13 @@ footer a + a { margin-left: 18px; }
       <div class="get-card reveal">
         <div>
           <h2>Get Hop for Android</h2>
-          <p class="lede">Version 2.3. A 1.7 MB APK for Android 8 or newer.</p>
+          <p class="lede">Version <span data-release="version">2.3</span>. A <span data-release="size">1.6 MB</span> APK for Android 8 or newer.</p>
           <a class="btn btn-primary" id="downloadLink" href="https://github.com/JamilIrshad/hop/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg>Download the APK</a>
+          <p class="whats-new">New in 2.3: filters, up to three chats, app notifications, missed-call and battery alerts, and Urdu and Arabic. <a data-release="notes" href="https://github.com/JamilIrshad/hop/releases/latest">Release notes</a></p>
         </div>
         <div class="verify">
           <b>Check it's the real Hop</b>
-          Every release is signed with the same key. Run <code style="font-family:ui-monospace,Consolas,monospace;white-space:nowrap">apksigner verify --print-certs</code> on the file; the SHA-256 digest must match:
+          Every release is signed with the same key. Run <code style="font-family:ui-monospace,Consolas,monospace;white-space:nowrap">apksigner verify --print-certs</code> on the file; the <span style="white-space:nowrap">SHA-256</span> digest must match:
           <div class="fp">
             <code id="fp">ED:<wbr>79:<wbr>98:<wbr>3E:<wbr>EC:<wbr>7A:<wbr>33:<wbr>2D:<wbr>1E:<wbr>D0:<wbr>4F:<wbr>17:<wbr>DC:<wbr>A2:<wbr>04:<wbr>D4:<wbr>85:<wbr>79:<wbr>E9:<wbr>23:<wbr>73:<wbr>C6:<wbr>8B:<wbr>D8:<wbr>12:<wbr>1F:<wbr>8A:<wbr>51:<wbr>09:<wbr>09:<wbr>80:<wbr>FA</code>
             <button class="copy" type="button" id="copyFp">Copy</button>
@@ -601,7 +860,7 @@ footer a + a { margin-left: 18px; }
 <footer>
   <div class="wrap">
     <p>Hop is an independent project. It is not affiliated with, endorsed by, or connected to WhatsApp or Meta.</p>
-    <p><a href="privacy.html">Privacy policy</a><a href="https://github.com/JamilIrshad/hop">Source code</a><a href="#top">Back to top</a></p>
+    <p><a href="privacy.html">Privacy policy</a><a href="https://github.com/JamilIrshad/hop">Source code</a><a href="https://github.com/JamilIrshad/hop/issues">Report a problem</a><a href="#top">Back to top</a></p>
   </div>
 </footer>
 
@@ -610,9 +869,13 @@ footer a + a { margin-left: 18px; }
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Header border once the page scrolls.
+  // An 8px sentinel at the top of the page: no layout reads while scrolling or loading.
   const top = document.getElementById("top");
-  const onScroll = () => top.classList.toggle("scrolled", scrollY > 8);
-  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  const sentinel = document.createElement("div");
+  sentinel.style.cssText = "position:absolute;top:0;left:0;width:1px;height:8px;pointer-events:none";
+  sentinel.setAttribute("aria-hidden", "true");
+  document.body.prepend(sentinel);
+  new IntersectionObserver(([e]) => top.classList.toggle("scrolled", !e.isIntersecting)).observe(sentinel);
 
   // Sections fade up once, the first time they come into view.
   const io = new IntersectionObserver((entries) => {
@@ -707,14 +970,14 @@ footer a + a { margin-left: 18px; }
     setStatus("sent", "Sent automatically");
   };
 
-  if (reduce) { staticScene(); addEventListener("resize", () => place(1)); return; }
+  if (reduce) { requestAnimationFrame(staticScene); addEventListener("resize", () => place(1)); return; }
 
-  let i = 0, running = false, visible = true;
+  let i = 0, running = false, visible = false;
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !running) loop(); }, { threshold: .2 })
     .observe(document.querySelector(".relay"));
   document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !running) loop(); });
   addEventListener("resize", () => place(dot.classList.contains("landed") ? 1 : 0));
-  place(0);
+  requestAnimationFrame(() => place(0));
 
   async function loop() {
     running = true;
@@ -738,7 +1001,7 @@ footer a + a { margin-left: 18px; }
     }
     running = false;
   }
-  loop();
+  // The IntersectionObserver above starts the loop once the demo is on screen.
 })();
 
 // Copy the certificate fingerprint.
@@ -769,6 +1032,97 @@ document.getElementById("copyFp").addEventListener("click", async (e) => {
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
     setInterval(() => { if (!held && !document.hidden) show((cur + 1) % items.length); }, 3600);
   }
+})();
+</script>
+<script type="module">
+// "Try it": the app's own rules (assets/rules.js is a port of Rules.kt, tested against the same cases).
+import { findCode, allows, compose } from "./assets/rules.js";
+
+const $ = (id) => document.getElementById(id);
+const form = $("lab"), from = $("labFrom"), body = $("labBody"), senders = $("labSenders"),
+  words = $("labWords"), codeLine = $("labCode"), chat = $("labChat"), why = $("labWhy"),
+  sendersField = $("labSendersField");
+const presets = [...form.querySelectorAll(".presets button")];
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const list = (s) => s.split(/[,\n]/).map((x) => x.trim()).filter(Boolean);
+const time = () => new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+let last = "";
+
+function render() {
+  const mode = form.querySelector('input[name="mode"]:checked').value;
+  sendersField.hidden = !(mode === "ONLY" || mode === "EXCEPT");
+  const f = from.value.trim() || "Unknown sender", b = body.value.trim();
+  const ok = allows(mode, list(senders.value), list(words.value), f, b);
+  const code = findCode(b);
+  const shown = codeLine.checked ? code : null;
+  const key = [ok, f, b, shown].join("\u0000");
+  if (key === last) return;
+  last = key;
+
+  if (!ok) {
+    chat.innerHTML = '<p class="skipped">Not forwarded</p>';
+    const keywordMiss = allows(mode, list(senders.value), [], f, b);
+    const reason = keywordMiss ? "the text doesn't contain any of your words."
+      : mode === "CODES" ? "there's no one-time code in it."
+      : mode === "ONLY" ? "<b>" + esc(f) + "</b> isn't one of your senders."
+      : "<b>" + esc(f) + "</b> is on your list to leave out.";
+    why.className = "lab-why no";
+    why.innerHTML = "<i></i><span>Skipped, because " + reason + " Hop lists it in its history as skipped.</span>";
+    return;
+  }
+  const text = compose("SMS from " + f + ":", b, shown);
+  const lines = esc(text).split("\n");
+  const html = shown ? '<span class="code-line">' + lines.shift() + "</span>" + lines.join("\n") : lines.join("\n");
+  chat.innerHTML = "";
+  const el = document.createElement("div");
+  el.className = "bubble enter";
+  el.dir = "auto";
+  el.innerHTML = html + '<span class="meta">' + time() + '<svg aria-hidden="true"><use href="#ticks"/></svg></span>';
+  chat.append(el);
+  requestAnimationFrame(() => requestAnimationFrame(() => el.classList.remove("enter")));
+  why.className = "lab-why";
+  why.innerHTML = "<i></i><span>" + (code && shown ? "Found the code <b>" + esc(code) + "</b> and put it first, so it's easy to copy."
+    : code ? "Found the code <b>" + esc(code) + "</b>. With the code line off, the text is sent as it is."
+    : "No one-time code in this text, so it's sent as it is.") + "</span>";
+}
+
+presets.forEach((btn) => btn.addEventListener("click", () => {
+  from.value = btn.dataset.from;
+  body.value = btn.dataset.body;
+  presets.forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+  render();
+}));
+form.addEventListener("input", (e) => {
+  if (e.target === from || e.target === body) presets.forEach((x) => x.setAttribute("aria-pressed", "false"));
+  render();
+});
+form.addEventListener("submit", (e) => e.preventDefault());
+render();
+</script>
+
+<script>
+// Latest release from GitHub: version, size and a direct APK link. The page works without it.
+(async () => {
+  const KEY = "hop-release";
+  let r = null;
+  try { r = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
+  if (!r) {
+    try {
+      const res = await fetch("https://api.github.com/repos/JamilIrshad/hop/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
+      if (!res.ok) return;
+      const j = await res.json();
+      const apk = (j.assets || []).find((a) => a.name.endsWith(".apk"));
+      if (!apk) return;
+      r = { version: j.tag_name.replace(/^v/, ""), size: apk.size, url: apk.browser_download_url, notes: j.html_url };
+      try { sessionStorage.setItem(KEY, JSON.stringify(r)); } catch {}
+    } catch { return; }
+  }
+  const mb = (r.size / 1048576).toFixed(1) + " MB";
+  document.querySelectorAll('[data-release="version"]').forEach((el) => (el.textContent = r.version));
+  document.querySelectorAll('[data-release="size"]').forEach((el) => (el.textContent = mb));
+  document.querySelectorAll('[data-release="notes"]').forEach((el) => (el.href = r.notes));
+  const dl = document.getElementById("downloadLink");
+  if (dl && /^https:\/\/github\.com\//.test(r.url)) dl.href = r.url;
 })();
 </script>
 </body>

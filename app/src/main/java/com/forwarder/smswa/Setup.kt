@@ -192,7 +192,8 @@ object Setup {
     fun displayNumber(digits: String): String {
         if (digits.isBlank()) return ""
         val e164 = "+$digits"
-        val formatted = android.telephony.PhoneNumberUtils.formatNumber(e164, "US") ?: e164
+        val formatted = (android.telephony.PhoneNumberUtils.formatNumber(e164, "US") ?: e164)
+            .replace(' ', '\u00A0') // never split a number across lines
         return "\u2066$formatted\u2069" // LEFT-TO-RIGHT ISOLATE ... POP DIRECTIONAL ISOLATE
     }
 }
