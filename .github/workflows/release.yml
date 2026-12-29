@@ -55,11 +55,30 @@ jobs:
           TAG="$GITHUB_REF_NAME"
           APK="Hop-${TAG#v}.apk"
           cp app/build/outputs/apk/release/app-release.apk "$APK"
+          # Same file under a fixed name, so the website can link to
+          # releases/latest/download/Hop.apk without asking the GitHub API.
+          cp "$APK" Hop.apk
+          SHA=$(sha256sum "$APK" | cut -d' ' -f1)
+          CERT=$(grep -m1 "SHA-256" signer.txt | sed 's/.*: //')
+          {
+            echo "## Check the download"
+            echo
+            echo "SHA-256 of \`$APK\` (and \`Hop.apk\`, the same file):"
+            echo
+            echo "\`$SHA\`"
+            echo
+            echo "Signing certificate SHA-256 (the same for every release since 2.2):"
+            echo
+            echo "\`$CERT\`"
+          } > check.md
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" "$APK" --clobber
+            gh release upload "$TAG" "$APK" Hop.apk --clobber
           else
-            gh release create "$TAG" "$APK" --title "Hop ${TAG#v}" --generate-notes
+            gh release create "$TAG" "$APK" Hop.apk --title "Hop ${TAG#v}" --generate-notes
           fi
+          # Append the checksums to whatever notes the release already has.
+          { gh release view "$TAG" --json body --jq .body; echo; cat check.md; } > notes.md
+          gh release edit "$TAG" --notes-file notes.md
 
       - name: Remove signing key
         if: always()

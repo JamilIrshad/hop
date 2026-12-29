@@ -25,6 +25,14 @@ code	Your code expires in 2026. Amount Rs 5000 paid.	-
 code	Verification due at 10:30, balance 12.500	-
 code	Your order #48213 is confirmed. Verify your email to track it.	-
 code	Running 10 minutes late, start without me.	-
+code	Dear customer, never share your OTP or PIN with anyone. Helpline 111-111-425	-
+code	Your PIN has been changed. If not you, call 111-225-111.	-
+code	Your password will expire in 30 days. Helpline 0800 1234	-
+code	Your OTP is 482913. Questions? Call 0800 1234.	482913
+code	Your OTP is 4821. Never share your PIN. Not you? Call 111-111-425.	4821
+code	Call us on 111 425 425 if this wasn't you. Your code: 6650	6650
+code	آپ کا کوڈ ۷۷۳۱ ہے	7731
+code	رمز التحقق الخاص بك هو ٦٥٠٩١٢	650912
 match	MyBank	mybank	true
 match	AD-MYBANK	MyBank	true
 match	+923001234567	0300 1234567	true

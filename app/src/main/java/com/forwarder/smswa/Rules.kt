@@ -12,11 +12,20 @@ object Rules {
             "\\btoken\\b|\\btan\\b|کوڈ|رمز|الرمز|كود|codigo|código|\\bcodice\\b|\\bkod\\b)"
     )
 
-    /** 4 to 8 digits, possibly split in two by a space or dash ("123 456", "123-456"). */
-    private val CODE = Regex("(?<![\\d])(?<![\\d][.,:/])(\\d{3,4}[- ]\\d{3,4}|\\d{4,8})(?![\\d])(?![.,:/][\\d])")
+    /**
+     * 4 to 8 digits, possibly split in two by a space or dash ("123 456", "123-456"). Digits in any
+     * script count (Urdu "۷۷۳۱", Arabic "٦٥٠٩١٢"), spelled \p{Nd} so the JVM tests and Android agree.
+     * A match can't continue a longer dashed or dotted number, such as the helpline "111-111-425".
+     */
+    private val CODE = Regex(
+        "(?<!\\p{Nd})(?<!\\p{Nd}[-.,:/])(\\p{Nd}{3,4}[- ]\\p{Nd}{3,4}|\\p{Nd}{4,8})(?!\\p{Nd})(?![-.,:/]\\p{Nd})"
+    )
 
     /** Amounts and dates look like codes; skip numbers right after these. */
     private val NOT_CODE_BEFORE = Regex("(?i)(rs\\.?|pkr|usd|eur|inr|aed|sar|\\$|€|£|¥|₹|amount|bal(ance)?|a/c|acct|account|ending|no\\.?|#)\\s*$")
+
+    /** Phone numbers: "call 0800 1234", "Helpline: 111-225", "UAN 111 425 425". */
+    private val PHONE_BEFORE = Regex("(?i)\\b(call|helpline|uan|tel|phone|contact|dial)\\b[^\\p{Nd}]{0,12}$")
 
     /**
      * The one-time code in [text], or null. Only texts that mention a code word count, and of
@@ -27,14 +36,22 @@ object Rules {
         if (words.isEmpty()) return null
         val candidates = CODE.findAll(text).filter { m ->
             val before = text.substring(maxOf(0, m.range.first - 12), m.range.first)
-            !NOT_CODE_BEFORE.containsMatchIn(before) && !looksLikeYear(m.value)
+            val wider = text.substring(maxOf(0, m.range.first - 24), m.range.first)
+            !NOT_CODE_BEFORE.containsMatchIn(before) && !PHONE_BEFORE.containsMatchIn(wider) &&
+                !looksLikeYear(asciiDigits(m.value))
         }.toList()
         val best = candidates.minByOrNull { m -> words.minOf { w -> kotlin.math.abs(m.range.first - w) } }
             ?: return null
-        return best.value.replace(" ", "").replace("-", "")
+        // Western digits, so the code pastes into any app's code field.
+        return asciiDigits(best.value.replace(" ", "").replace("-", ""))
     }
 
-    private fun looksLikeYear(s: String) = s.length == 4 && s.toInt() in 1990..2099
+    /** "۷۷۳۱" → "7731"; other characters are kept. */
+    private fun asciiDigits(s: String) = buildString {
+        for (c in s) { val d = Character.digit(c, 10); append(if (d >= 0) ('0' + d) else c) }
+    }
+
+    private fun looksLikeYear(s: String) = s.length == 4 && s.all { it in '0'..'9' } && s.toInt() in 1990..2099
 
     /** Lower case, without spaces, dashes or a leading +, for comparing sender names. */
     private fun normalSender(s: String) = s.lowercase().filter { it.isLetterOrDigit() }

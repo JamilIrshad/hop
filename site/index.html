@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hop: your texts, delivered to WhatsApp</title>
+<title>Hop: forward SMS to WhatsApp</title>
 <meta name="description" content="Hop is a free Android app that forwards your SMS, one-time codes and chosen app notifications to WhatsApp, sent from your own WhatsApp account. No servers, no accounts, no internet permission.">
 <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1626" media="(prefers-color-scheme: dark)">
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Hop">
 <meta property="og:url" content="https://jamilirshad.github.io/hop/">
-<meta property="og:title" content="Hop: your texts, delivered to WhatsApp">
+<meta property="og:title" content="Hop: forward SMS to WhatsApp">
 <meta property="og:description" content="A free Android app that forwards your SMS, one-time codes and app notifications to WhatsApp, from your own phone. No servers, no accounts.">
 <meta property="og:image" content="https://jamilirshad.github.io/hop/og.png">
 <meta property="og:image:width" content="1200">
@@ -172,7 +172,8 @@ p { margin: 0; text-wrap: pretty; }
   transition-timing-function: var(--ease);
 }
 .notif.enter { opacity: 0; transform: translateY(-10px) scale(.98); filter: blur(4px); }
-.notif.old { opacity: .45; }
+.notif.old .notif-icon { opacity: .45; }
+.notif.old .notif-head b, .notif.old .notif-body { color: var(--muted); }
 .notif-icon { grid-row: span 2; width: 36px; height: 36px; border-radius: 11px; background: var(--sms); display: grid; place-items: center; }
 .notif-icon svg { width: 18px; height: 18px; }
 .notif-head { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; color: var(--muted); }
@@ -207,6 +208,9 @@ p { margin: 0; text-wrap: pretty; }
 .bubble .meta svg { width: 16px; height: 16px; color: var(--wa); }
 .bubble code { font-family: inherit; font-weight: 700; letter-spacing: .04em; }
 
+.relay-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.relay-pause { min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font: inherit; font-size: 14.5px; cursor: pointer; }
+.relay-pause:hover { color: var(--ink); }
 .relay-status { margin: 2px 0 0; font-size: 15px; color: var(--muted); min-height: 1.5em; display: flex; align-items: center; gap: 8px; }
 .relay-status i { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); transition: background-color 250ms var(--ease); }
 .relay-status.sent i { background: var(--wa); }
@@ -367,6 +371,15 @@ section { padding: 112px 0 0; }
 .setup li.on::before { background: var(--wa); border-color: var(--wa); color: #fff; }
 @media (prefers-color-scheme: dark) { .setup li.on::before { color: #06231C; } }
 .setup li b { font-weight: 650; font-size: 19px; }
+.before { margin-top: 56px; background: var(--surface); border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 28px 32px; max-width: 860px; scroll-margin-top: 96px; }
+.before h3 { font-size: 22px; }
+.before > p { color: var(--muted); margin: 8px 0 0; }
+.before ol { margin: 16px 0 0; padding-left: 1.3em; display: grid; gap: 12px; }
+.before li { padding-left: 4px; color: var(--muted); }
+.before li b { display: block; color: var(--ink); font-weight: 650; }
+.before .before-note { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15.5px; }
+.before a { color: inherit; font-weight: 650; text-underline-offset: 3px; }
+@media (max-width: 480px) { .before { padding: 22px 20px; } }
 .setup li span { color: var(--muted); font-size: 16.5px; }
 .setup-shot { position: relative; max-width: 340px; justify-self: center; width: 100%; aspect-ratio: 1 / 2; }
 .setup-shot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 320ms var(--ease); }
@@ -417,6 +430,7 @@ footer p:last-child { display: flex; flex-wrap: wrap; column-gap: 18px; }
 footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
 
 /* Section reveal: once, small lift. */
+html:not(.js) .hop-dot-layer { display: none; }
 .js .reveal { opacity: 0; transform: translateY(14px); transition-property: opacity, transform; transition-duration: 600ms; transition-timing-function: var(--ease); }
 .js .reveal.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) {
@@ -466,7 +480,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
     "name": "Can I forward texts to my own number?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Yes. Enter your own number and the texts land in your \"message yourself\" chat. This is handy when the SIM sits in a spare phone at home."
+     "text": "Yes, but if Hop's phone is signed in to your own WhatsApp account, the texts land in your \"message yourself\" chat, which doesn't notify you. To get a notification on your main phone, sign the phone Hop runs on into WhatsApp with a different number, such as its own SIM, and forward to your main number."
     }
    },
    {
@@ -482,7 +496,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
     "name": "Will I see WhatsApp open?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Yes, for about a second. Hop opens the chat, taps Send, then takes you back to what you were doing."
+     "text": "Yes, for a few seconds for each chat. Hop opens the chat, taps Send, then goes back, usually to the app you were in and sometimes to the home screen. If you're typing at the time, WhatsApp takes over for those seconds, which is why a spare phone that sits in a drawer is the smoothest setup."
     }
    },
    {
@@ -490,7 +504,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
     "name": "Why isn't Hop on Google Play?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Google Play only lets default SMS apps receive texts this way. Hop is installed from its APK instead, and every release is signed with the same key so you can check it's genuine."
+     "text": "Google Play only lets default SMS apps receive texts this way. Hop is installed from its APK instead. Every release since 2.2 is signed with the same key, which you can check against the fingerprint in the download box."
     }
    },
    {
@@ -522,15 +536,15 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
     "name": "How do I update Hop?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "Download the new APK and open it. It installs over the old version and keeps your settings, because every release is signed with the same key."
+     "text": "Download the new APK and open it. It installs over the old version and keeps your settings. The exception is version 2.1, which was signed with a different key: uninstall it first, then install the new version."
     }
    },
    {
     "@type": "Question",
-    "name": "Does WhatsApp allow this?",
+    "name": "Can WhatsApp ban my account for this?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "WhatsApp's terms don't allow automated messaging. Hop sends only the texts your own phone receives, to chats you choose, from your own account. Keep it to personal use."
+     "text": "It's possible. WhatsApp's terms don't allow automated messaging, and WhatsApp can restrict or ban accounts that break them. Hop sends a small, personal volume, only the texts your own phone receives, to up to three chats you choose, but that doesn't remove the risk. If losing the account would hurt, run Hop on a spare number."
     }
    },
    {
@@ -556,7 +570,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
       <circle cx="52" cy="26" r="14" fill="none" stroke="#0E7C66" stroke-opacity=".35" stroke-width="3"/>
       <circle cx="52" cy="26" r="9" fill="#0E7C66"/>
     </symbol>
-    <symbol id="ticks" viewBox="0 0 24 24"><path d="M2.5 12.5l4 4 8-9M9.5 16.5l1 1 8-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="ticks" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5 9.5-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </defs>
@@ -581,18 +595,18 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
   <!-- Hero -->
   <div class="hero">
     <div class="wrap">
-      <h1>Your texts, delivered to WhatsApp.</h1>
-      <p class="lede">Hop sends every SMS your Android phone receives to WhatsApp, from your own WhatsApp account. No servers, no accounts, no second app to install.</p>
+      <h1>Your SMS, delivered to WhatsApp.</h1>
+      <p class="lede">Hop forwards the texts, OTPs and alerts your Android phone receives to a WhatsApp chat you choose, using the WhatsApp already on that phone. No server, no sign-up, and nothing to install on the phone that receives them.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#download"><svg aria-hidden="true"><use href="#down"/></svg>Download for Android</a>
         <a class="btn btn-quiet" href="#how">See how it works</a>
       </div>
-      <p class="hero-note">Free, with the <a href="https://github.com/JamilIrshad/hop">source on GitHub</a>. Android 8 or newer. <span data-release="size">1.6 MB</span>.</p>
+      <p class="hero-note">Free, with the <a href="https://github.com/JamilIrshad/hop">source on GitHub</a>. Android 8 or newer. Installed from an APK, not Google Play: <a href="#before">what to expect</a>.</p>
 
-      <div class="relay" aria-label="Example: a text arrives on the phone and Hop sends it to a WhatsApp chat">
+      <div class="relay" role="img" aria-label="Example: a text arrives on the phone and Hop sends it to a WhatsApp chat">
         <div class="relay-col">
           <div class="relay-label"><i style="background:var(--sms)"></i>Texts on your phone</div>
-          <div class="phone-card" id="inbox" aria-live="off"></div>
+          <div class="phone-card" id="inbox"><div class="notif"><div class="notif-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="notif-head"><b>MyBank</b><span>now</span></div><div class="notif-body">PKR 2,500 sent to Ali Raza. Your OTP for this payment was 482913.</div></div><div class="notif old"><div class="notif-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 7h14M5 12h14M5 17h8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></svg></div><div class="notif-head"><b>Parcel Post</b><span>1 min ago</span></div><div class="notif-body">Your parcel is out for delivery today between 2 and 6 pm.</div></div></div>
           <p class="relay-status" aria-hidden="true">&nbsp;</p>
         </div>
 
@@ -613,12 +627,14 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
           <div class="relay-label"><i style="background:var(--wa)"></i>Your WhatsApp chat</div>
           <div class="phone-card chat">
             <div class="chat-head">
-              <div class="avatar" aria-hidden="true">SA</div>
-              <div><b>Sara (spare phone)</b><span>Texts forwarded by Hop</span></div>
+              <div class="avatar" aria-hidden="true">ME</div>
+              <div><b>Me (main phone)</b><span>Gets the texts Hop forwards</span></div>
             </div>
-            <div class="chat-body" id="chat"></div>
+            <div class="chat-body" id="chat"><div class="bubble">SMS from Parcel Post:
+Your parcel is out for delivery today between 2 and 6 pm.<span class="meta">12:40<svg aria-hidden="true"><use href="#ticks"/></svg></span></div><div class="bubble"><span class="code-line">🔑 482913</span>SMS from MyBank:
+PKR 2,500 sent to Ali Raza. Your OTP for this payment was 482913.<span class="meta">12:41<svg aria-hidden="true"><use href="#ticks"/></svg></span></div></div>
           </div>
-          <p class="relay-status" id="relayStatus" role="status"><i></i><span>Waiting for a text</span></p>
+          <div class="relay-foot"><p class="relay-status sent" id="relayStatus" aria-hidden="true"><i></i><span>Sent automatically</span></p><button type="button" class="relay-pause" id="relayPause" aria-pressed="false" hidden>Pause</button></div>
         </div>
       </div>
     </div>
@@ -629,7 +645,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
     <div class="wrap">
       <div class="sec-head reveal">
         <h2>It taps Send so you don't have to.</h2>
-        <p class="lede">Some texts only ever come by SMS: bank alerts, delivery updates, sign-in codes. Hop puts each one in the chat where you already look, a second after it arrives.</p>
+        <p class="lede">Some things only ever come by SMS: bank alerts, OTPs, delivery updates. Hop puts each one in the chat where you already look, seconds after it arrives.</p>
       </div>
       <div class="steps">
         <div class="step reveal">
@@ -638,18 +654,18 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
         </div>
         <div class="step reveal">
           <h3>Hop opens the chat</h3>
-          <p>WhatsApp opens on your chosen chat with the text already typed. Hop checks the box holds exactly that text, then taps Send.</p>
+          <p>WhatsApp opens on your chosen chat with the text already typed. Hop checks it's the text it typed, then taps Send.</p>
         </div>
         <div class="step reveal">
-          <h3>You're back where you were</h3>
-          <p>Hop confirms the message went, closes WhatsApp and returns to your screen. The whole thing takes about a second.</p>
+          <h3>WhatsApp closes again</h3>
+          <p>Once the message has left the box, Hop goes back. WhatsApp is on screen for a few seconds for each chat, so it can interrupt you if you're using the phone.</p>
         </div>
       </div>
 
       <div class="outcomes reveal" aria-label="What can happen to each text">
         <div class="outcome"><i style="background:var(--wa)"></i><b>Sent automatically</b><p>The usual case. Nothing for you to do.</p></div>
         <div class="outcome"><i style="background:var(--sms)"></i><b>Waiting for unlock</b><p>Android doesn't let apps act behind a PIN or fingerprint. The text goes out the moment you unlock.</p></div>
-        <div class="outcome"><i style="background:var(--warn)"></i><b>Needs your tap</b><p>If WhatsApp doesn't respond, a notification lets you send it with one tap. No text is ever dropped.</p></div>
+        <div class="outcome"><i style="background:var(--warn)"></i><b>Needs your tap</b><p>If WhatsApp doesn't respond, a notification lets you send it with one tap, and Hop's history keeps a Send now button for it.</p></div>
       </div>
     </div>
   </section>
@@ -659,42 +675,43 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
   <section id="try">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Try it on a text of your own.</h2>
-        <p class="lede">Paste a message or pick an example, and see exactly what lands in WhatsApp. It runs the app's own rules, here in your browser. Nothing you type leaves this page.</p>
+        <h2>See what Hop would send.</h2>
+        <p class="lede">Pick an example and change it, then try the filters. This runs the same rules as the app, in your browser, and nothing you type leaves this page. There's no need to paste a real code.</p>
       </div>
       <div class="lab reveal">
         <form class="lab-in" id="lab" autocomplete="off">
           <div class="presets" role="group" aria-label="Example texts">
-            <button type="button" data-from="MyBank" data-body="Your verification code is 482913. It expires in 5 minutes. Never share it." aria-pressed="true">Code</button>
+            <button type="button" data-from="MyBank" data-body="Your OTP for login is 482913. It expires in 5 minutes." aria-pressed="true">OTP</button>
             <button type="button" data-from="HBL" data-body="PKR 15,250.00 spent on your card ending 4402 at DARAZ. Not you? Call 111-111-425.">Payment</button>
             <button type="button" data-from="Parcel Post" data-body="Your parcel is out for delivery today between 2 and 6 pm.">Parcel</button>
             <button type="button" data-from="Daraz" data-body="Mega sale! Up to 70% off, today only.">Sale</button>
             <button type="button" data-from="JazzCash" data-body="آپ کا JazzCash کوڈ 7731 ہے۔ یہ کسی کو نہ بتائیں۔">Urdu</button>
           </div>
           <label class="field"><span>From</span><input id="labFrom" value="MyBank" spellcheck="false" dir="auto"></label>
-          <label class="field"><span>Text</span><textarea id="labBody" rows="3" dir="auto">Your verification code is 482913. It expires in 5 minutes. Never share it.</textarea></label>
+          <label class="field"><span>Text</span><textarea id="labBody" rows="3" dir="auto">Your OTP for login is 482913. It expires in 5 minutes.</textarea></label>
           <fieldset class="field">
             <legend>What to forward</legend>
             <div class="seg">
               <label><input type="radio" name="mode" value="ALL" checked><span>Every text</span></label>
-              <label><input type="radio" name="mode" value="CODES"><span>Only codes</span></label>
+              <label><input type="radio" name="mode" value="CODES"><span>Only OTPs</span></label>
               <label><input type="radio" name="mode" value="ONLY"><span>Only from</span></label>
               <label><input type="radio" name="mode" value="EXCEPT"><span>All except</span></label>
             </div>
           </fieldset>
           <label class="field" id="labSendersField" hidden><span>Senders <small>separate with commas</small></span><input id="labSenders" value="Daraz, Promo" spellcheck="false"></label>
           <label class="field"><span>Only if the text contains <small>optional, separate with commas</small></span><input id="labWords" placeholder="debited, credited" spellcheck="false"></label>
-          <label class="check"><input type="checkbox" id="labCode" checked><span>Put codes on their own line</span></label>
+          <label class="check"><input type="checkbox" id="labCode" checked><span>Put the code on its own line</span></label>
         </form>
         <div class="lab-out">
           <div class="phone-card chat">
             <div class="chat-head">
-              <div class="avatar" aria-hidden="true">SA</div>
-              <div><b>Sara (spare phone)</b><span>Texts forwarded by Hop</span></div>
+              <div class="avatar" aria-hidden="true">ME</div>
+              <div><b>Me (main phone)</b><span>Gets the texts Hop forwards</span></div>
             </div>
-            <div class="chat-body lab-chat" id="labChat" aria-live="polite"></div>
+            <div class="chat-body lab-chat" id="labChat"><div class="bubble" dir="auto"><span class="code-line">🔑 482913</span>SMS from MyBank:
+Your OTP for login is 482913. It expires in 5 minutes.<span class="meta">12:41<svg aria-hidden="true"><use href="#ticks"/></svg></span></div></div>
           </div>
-          <p class="lab-why" id="labWhy" aria-live="polite"></p>
+          <p class="lab-why" id="labWhy" aria-live="polite"><i></i><span>Found the code <b>482913</b> and put it first, so it's easy to copy.</span></p>
         </div>
       </div>
     </div>
@@ -736,7 +753,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
         <p class="lede">Hop forwards every text by default. Settings let you narrow that down, add other chats, and get word about things that aren't texts at all.</p>
       </div>
       <div class="features">
-        <div class="feature reveal"><i style="background:var(--sms)"></i><h3>Codes on their own line</h3><p>When a text holds a one-time code, it goes first, as <code>🔑 482913</code>, so you can read it at a glance and copy it.</p></div>
+        <div class="feature reveal"><i style="background:var(--sms)"></i><h3>OTPs on their own line</h3><p>When a text holds a one-time code, it goes first, as <code>🔑 482913</code>, so you can read it at a glance and copy it.</p></div>
         <div class="feature reveal"><i style="background:var(--sms)"></i><h3>Filters</h3><p>Forward every text, only texts with a code, only certain senders, or everyone except certain senders. Add keywords like <em>debited</em> to narrow it further.</p></div>
         <div class="feature reveal"><i style="background:var(--wa)"></i><h3>Up to three chats</h3><p>Send each text to you, a partner and an accountant, say. Hop sends to each in turn.</p></div>
         <div class="feature reveal"><i style="background:var(--wa)"></i><h3>Notifications from apps</h3><p>Pick bank, delivery or shopping apps, and their new notifications are forwarded like texts.</p></div>
@@ -752,19 +769,19 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
   <section id="privacy">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Hop can't go online. That's the point.</h2>
-        <p class="lede">Hop doesn't have Android's internet permission, so it has no way to send your texts anywhere except through the WhatsApp app on your phone.</p>
+        <h2>Hop has no internet access. That's the point.</h2>
+        <p class="lede">Hop doesn't have Android's internet permission, so it can't connect to anything itself. Your texts leave the phone only as WhatsApp messages, in a chat you can open and read.</p>
       </div>
       <div class="privacy-grid">
         <div class="perm-card reveal">
           <h3>What Hop asks for</h3>
           <div class="perm"><b>Receive incoming texts</b><span>To see each new SMS as it arrives. It can't read your older messages.</span></div>
-          <div class="perm"><b>Tap Send in WhatsApp</b><span>An Accessibility service that only works inside WhatsApp and WhatsApp Business.</span></div>
+          <div class="perm"><b>Tap Send in WhatsApp</b><span>An Accessibility service. Android warns that it can see and control your screen, because that's what tapping Send takes. Hop sets it to act only inside WhatsApp and WhatsApp Business.</span></div>
           <div class="perm"><b>Show notifications</b><span>For the one-tap fallback when a text can't go out by itself.</span></div>
           <div class="perm"><b>Keep running in the background</b><span>So battery saving doesn't put Hop to sleep between texts.</span></div>
           <h3>Only if you turn them on</h3>
           <div class="perm"><b>Read notifications from apps you pick</b><span>For bank or delivery apps that don't send SMS. Hop ignores every other app.</span></div>
-          <div class="perm"><b>See calls</b><span>For missed-call alerts: who called, nothing else. Hop never answers, records or makes calls.</span></div>
+          <div class="perm"><b>Phone and call log</b><span>For missed-call alerts, and to say which SIM a text came to. Hop notices a call that rings and stops without being answered. Android's prompt mentions your call history, but Hop never opens it, and never answers, records or makes calls.</span></div>
           <h3>What it never asks for</h3>
           <ul class="no-list" aria-label="Permissions Hop does not have">
             <li>Internet</li><li>Contacts</li><li>Location</li><li>Your message inbox</li><li>Sending SMS</li><li>Making calls</li>
@@ -773,7 +790,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
         <div class="privacy-facts">
           <div class="fact reveal"><h3>No account, no server</h3><p>There's nothing to sign up for and nobody in the middle. The only copy of your texts goes from your phone to your WhatsApp chat, the same way a message you type would.</p></div>
           <div class="fact reveal"><h3>History stays on the phone</h3><p>Hop keeps the last 50 forwards so you can see what happened to each. Clear them any time from settings, or uninstall Hop to remove everything.</p></div>
-          <div class="fact reveal"><h3>Forward only to a chat you control</h3><p>Your texts include sign-in codes and bank alerts. Send them to your own number or to someone you trust with them.</p></div>
+          <div class="fact reveal"><h3>Anyone who can open the chat can read your codes</h3><p>That includes a WhatsApp Web session left signed in on another computer. Forward to a number only you, or someone you'd trust with your bank codes, can open. Use <b>Only OTPs</b> or <b>Only from</b> to send less.</p></div>
         </div>
       </div>
     </div>
@@ -783,14 +800,14 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
   <section id="setup">
     <div class="wrap">
       <div class="sec-head reveal">
-        <h2>Set up in about two minutes.</h2>
+        <h2>Set up in about five minutes.</h2>
         <p class="lede">The first launch walks you through it. Each permission opens the right settings screen and ticks itself off when you come back.</p>
       </div>
       <div class="setup">
         <ol id="setupSteps" class="reveal">
-          <li class="on" data-shot="0"><b>Install the APK</b><span>Download Hop below and open it on the phone that has the SIM.</span></li>
+          <li class="on" data-shot="0"><b>Install the APK</b><span>Download Hop below and open it on the phone that has the SIM. Android shows a couple of warnings first; they're explained below.</span></li>
           <li data-shot="1"><b>Choose where texts go</b><span>Enter a WhatsApp number with its country code. It can be your own.</span></li>
-          <li data-shot="2"><b>Allow a few permissions</b><span>Turn on Hop auto-send in Accessibility. Phones from Xiaomi, Oppo, Samsung, Vivo and Huawei need an extra switch, and Hop shows you where.</span></li>
+          <li data-shot="2"><b>Allow a few permissions</b><span>Turn on Hop auto-send in Accessibility, then allow texts, notifications and running in the background. Phones from Xiaomi, Oppo, Samsung, Vivo and Huawei need an extra switch, and Hop shows you where.</span></li>
           <li data-shot="3"><b>Send a test</b><span>Hop sends a test message to the chat and shows you whether it worked.</span></li>
         </ol>
         <div class="setup-shot reveal">
@@ -799,6 +816,17 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
           <picture><source type="image/avif" srcset="assets/screens/permissions.avif"><img class="shot" src="assets/screens/permissions.webp" width="720" height="1440" alt="Permission checklist, every item ticked" loading="lazy" decoding="async"></picture>
           <picture><source type="image/avif" srcset="assets/screens/test.avif"><img class="shot" src="assets/screens/test.webp" width="720" height="1440" alt="Sending a test message" loading="lazy" decoding="async"></picture>
         </div>
+      </div>
+      <div class="before reveal" id="before">
+        <h3>Before you install: what Android will say</h3>
+        <p>Hop isn't on Google Play, and it asks for powerful access, so Android double-checks. These are expected:</p>
+        <ol>
+          <li><b>"For your security, your phone is not allowed to install unknown apps from this source."</b> Tap Settings, allow your browser or file manager, and go back.</li>
+          <li><b>Play Protect: "Unsafe app blocked" or "App scan recommended".</b> Tap More details, then Install anyway. Play Protect is wary of any app from outside Play that reads SMS. In some countries it blocks these apps with no option to continue.</li>
+          <li><b>The Hop auto-send switch is greyed out ("Restricted setting"), on Android 13 and newer.</b> Open App info for Hop, tap &#8942; in the corner, choose Allow restricted settings, and try the switch again.</li>
+          <li><b>"Allow Hop auto-send to have full control of your device?"</b> Tap Allow. This is the Accessibility access Hop uses to tap Send in WhatsApp.</li>
+        </ol>
+        <p class="before-note">Not sure this download is genuine? Check it against the fingerprint in <a href="#download">the download box</a>, or read the <a href="https://github.com/JamilIrshad/hop">source</a>.</p>
       </div>
     </div>
   </section>
@@ -811,13 +839,13 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
         <details><summary>What do I need?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="ans"><p>An Android phone running Android 8 or newer, with WhatsApp or WhatsApp Business installed and signed in. The phone that receives the texts is the one Hop runs on. The chat you forward to can be on any device.</p></div></details>
         <details><summary>Can I forward texts to my own number?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="ans"><p>Yes. Enter your own number and the texts land in your "message yourself" chat. This is handy when the SIM sits in a spare phone at home.</p></div></details>
+          <div class="ans"><p>Yes, but if Hop's phone is signed in to your own WhatsApp account, the texts land in your "message yourself" chat, which doesn't notify you. To get a notification on your main phone, sign the phone Hop runs on into WhatsApp with a different number, such as its own SIM, and forward to your main number.</p></div></details>
         <details><summary>What happens when the phone is locked?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="ans"><p>Android doesn't let any app act behind a PIN, pattern or fingerprint lock. Texts that arrive while locked wait in Hop's queue and go out as soon as the phone is unlocked. You can also send one right away from its notification.</p></div></details>
         <details><summary>Will I see WhatsApp open?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="ans"><p>Yes, for about a second. Hop opens the chat, taps Send, then takes you back to what you were doing.</p></div></details>
+          <div class="ans"><p>Yes, for a few seconds for each chat. Hop opens the chat, taps Send, then goes back, usually to the app you were in and sometimes to the home screen. If you're typing at the time, WhatsApp takes over for those seconds, which is why a spare phone that sits in a drawer is the smoothest setup.</p></div></details>
         <details><summary>Why isn't Hop on Google Play?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="ans"><p>Google Play only lets default SMS apps receive texts this way. Hop is installed from its APK instead, and every release is signed with the same key so you can check it's genuine.</p></div></details>
+          <div class="ans"><p>Google Play only lets default SMS apps receive texts this way. Hop is installed from its APK instead. Every release since 2.2 is signed with the same key, which you can check against the fingerprint in the download box.</p></div></details>
         <details><summary>I have a Xiaomi, Redmi or POCO phone.<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="ans"><p>These phones block apps from opening other apps in the background. Setup shows an extra item for "Display pop-up windows while running in the background" and opens the right screen. After an update, check that Hop auto-send is still on: the home screen will tell you if it isn't.</p></div></details>
         <details><summary>Hop stopped forwarding after a while.<svg aria-hidden="true"><use href="#plus"/></svg></summary>
@@ -825,9 +853,9 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
         <details><summary>Can Hop forward codes from app notifications?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="ans"><p>Not on Android 15 and newer. Android hides notifications that contain a one-time code from apps like Hop, so those are skipped. Codes that arrive by SMS are forwarded as usual.</p></div></details>
         <details><summary>How do I update Hop?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="ans"><p>Download the new APK and open it. It installs over the old version and keeps your settings, because every release is signed with the same key.</p></div></details>
-        <details><summary>Does WhatsApp allow this?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
-          <div class="ans"><p>WhatsApp's terms don't allow automated messaging. Hop sends only the texts your own phone receives, to chats you choose, from your own account. Keep it to personal use.</p></div></details>
+          <div class="ans"><p>Download the new APK and open it. It installs over the old version and keeps your settings. The exception is version 2.1, which was signed with a different key: uninstall it first, then install the new version.</p></div></details>
+        <details><summary>Can WhatsApp ban my account for this?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
+          <div class="ans"><p>It's possible. WhatsApp's terms don't allow automated messaging, and WhatsApp can restrict or ban accounts that break them. Hop sends a small, personal volume, only the texts your own phone receives, to up to three chats you choose, but that doesn't remove the risk. If losing the account would hurt, run Hop on a spare number.</p></div></details>
         <details><summary>Does it cost anything?<svg aria-hidden="true"><use href="#plus"/></svg></summary>
           <div class="ans"><p>No. Hop is free and has no ads. Forwarded texts are ordinary WhatsApp messages, so they use a little mobile data or Wi-Fi like any other message.</p></div></details>
       </div>
@@ -840,13 +868,13 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
       <div class="get-card reveal">
         <div>
           <h2>Get Hop for Android</h2>
-          <p class="lede">Version <span data-release="version">2.3</span>. A <span data-release="size">1.6 MB</span> APK for Android 8 or newer.</p>
+          <p class="lede">Version <span data-release="version">2.3</span>. A <span data-release="size">1.6 MB</span> APK for Android 8 or newer. Android will warn you before installing; <a href="#before">here's what it says</a>.</p>
           <a class="btn btn-primary" id="downloadLink" href="https://github.com/JamilIrshad/hop/releases/latest"><svg aria-hidden="true"><use href="#down"/></svg>Download the APK</a>
-          <p class="whats-new">New in 2.3: filters, up to three chats, app notifications, missed-call and battery alerts, and Urdu and Arabic. <a data-release="notes" href="https://github.com/JamilIrshad/hop/releases/latest">Release notes</a></p>
+          <p class="whats-new" data-release-for="2.3">New in 2.3: filters, up to three chats, app notifications, missed-call and battery alerts, and Urdu and Arabic. <a data-release="notes" href="https://github.com/JamilIrshad/hop/releases/latest">Release notes</a></p>
         </div>
         <div class="verify">
           <b>Check it's the real Hop</b>
-          Every release is signed with the same key. Run <code style="font-family:ui-monospace,Consolas,monospace;white-space:nowrap">apksigner verify --print-certs</code> on the file; the <span style="white-space:nowrap">SHA-256</span> digest must match:
+          Every release since 2.2 is signed with the same key, so Android won't let anything else install over Hop as an update. To check a download yourself, run <code style="font-family:ui-monospace,Consolas,monospace;white-space:nowrap">apksigner verify --print-certs</code> on it (from Android's build tools); the <span style="white-space:nowrap">SHA-256</span> digest must match:
           <div class="fp">
             <code id="fp">ED:<wbr>79:<wbr>98:<wbr>3E:<wbr>EC:<wbr>7A:<wbr>33:<wbr>2D:<wbr>1E:<wbr>D0:<wbr>4F:<wbr>17:<wbr>DC:<wbr>A2:<wbr>04:<wbr>D4:<wbr>85:<wbr>79:<wbr>E9:<wbr>23:<wbr>73:<wbr>C6:<wbr>8B:<wbr>D8:<wbr>12:<wbr>1F:<wbr>8A:<wbr>51:<wbr>09:<wbr>09:<wbr>80:<wbr>FA</code>
             <button class="copy" type="button" id="copyFp">Copy</button>
@@ -888,8 +916,8 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
 
   // ---------- The relay demo ----------
   const texts = [
-    { from: "MyBank", body: "Your sign-in code is 482913. It expires in 5 minutes. Never share it.", code: "482913" },
     { from: "Parcel Post", body: "Your parcel is out for delivery today between 2 and 6 pm." },
+    { from: "MyBank", body: "PKR 2,500 sent to Ali Raza. Your OTP for this payment was 482913.", code: "482913" },
     { from: "City Dental", body: "Reminder: check-up on Thursday at 10:30 am. Reply C to cancel." },
     { from: "+92 300 0000000", body: "Running 10 minutes late, start without me." }
   ];
@@ -921,9 +949,9 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
   const bubble = (t, time) => {
     const el = document.createElement("div");
     el.className = "bubble";
-    let body = esc(t.body);
-    if (t.code) body = body.replace(t.code, "<code>" + t.code + "</code>");
-    el.innerHTML = "SMS from " + esc(t.from) + ":\n" + body +
+    // As the app sends it by default: the code first, on its own line.
+    el.innerHTML = (t.code ? '<span class="code-line">🔑 ' + esc(t.code) + "</span>" : "") +
+      "SMS from " + esc(t.from) + ":\n" + esc(t.body) +
       '<span class="meta">' + time + '<svg aria-hidden="true"><use href="#ticks"/></svg></span>';
     return el;
   };
@@ -965,6 +993,7 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
 
   // Static version: show the first two texts already forwarded.
   const staticScene = () => {
+    inbox.textContent = ""; chat.textContent = "";
     texts.slice(0, 2).forEach((t, i) => { inbox.prepend(notif(t, i ? "now" : "1 min ago")); chat.append(bubble(t, clock(1 - i))); });
     place(1); dot.classList.add("landed");
     setStatus("sent", "Sent automatically");
@@ -972,16 +1001,28 @@ footer a { color: var(--muted); display: inline-block; padding: 10px 0; }
 
   if (reduce) { requestAnimationFrame(staticScene); addEventListener("resize", () => place(1)); return; }
 
-  let i = 0, running = false, visible = false;
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !running) loop(); }, { threshold: .2 })
+  let i = 0, running = false, visible = false, paused = false, fresh = true;
+  const go = () => { if (visible && !paused && !document.hidden && !running) loop(); };
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; go(); }, { threshold: .2 })
     .observe(document.querySelector(".relay"));
-  document.addEventListener("visibilitychange", () => { if (!document.hidden && visible && !running) loop(); });
+  document.addEventListener("visibilitychange", go);
+  // The animation loops, so it can be paused (WCAG 2.2.2).
+  const pauseBtn = document.getElementById("relayPause");
+  pauseBtn.hidden = false;
+  pauseBtn.addEventListener("click", () => {
+    paused = !paused;
+    pauseBtn.setAttribute("aria-pressed", String(paused));
+    pauseBtn.textContent = paused ? "Play" : "Pause";
+    go();
+  });
   addEventListener("resize", () => place(dot.classList.contains("landed") ? 1 : 0));
   requestAnimationFrame(() => place(0));
 
   async function loop() {
     running = true;
-    while (visible && !document.hidden) {
+    // The page ships with a static frame for when scripts don't run; start from empty.
+    if (fresh) { fresh = false; inbox.textContent = ""; chat.textContent = ""; }
+    while (visible && !paused && !document.hidden) {
       const t = texts[i % texts.length];
       // A text arrives.
       inbox.querySelectorAll(".notif").forEach((n) => { n.classList.add("old"); n.querySelector(".notif-head span").textContent = "1 min ago"; });
@@ -1016,7 +1057,7 @@ document.getElementById("copyFp").addEventListener("click", async (e) => {
 (() => {
   const items = Array.from(document.querySelectorAll("#setupSteps li"));
   const shots = Array.from(document.querySelectorAll(".setup-shot img"));
-  let cur = 0, held = false;
+  let cur = 0, held = false, touched = false, inView = false;
   const show = (k) => {
     cur = k;
     items.forEach((li, j) => li.classList.toggle("on", j === k));
@@ -1024,13 +1065,19 @@ document.getElementById("copyFp").addEventListener("click", async (e) => {
   };
   items.forEach((li, k) => {
     li.tabIndex = 0;
-    li.addEventListener("mouseenter", () => { held = true; show(k); });
-    li.addEventListener("focus", () => { held = true; show(k); });
+    li.addEventListener("mouseenter", () => { held = touched = true; show(k); });
+    li.addEventListener("focus", () => { held = touched = true; show(k); });
     li.addEventListener("mouseleave", () => { held = false; });
     li.addEventListener("blur", () => { held = false; });
   });
   if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    setInterval(() => { if (!held && !document.hidden) show((cur + 1) % items.length); }, 3600);
+    // Cycles only while on screen, and stops after one round or once someone picks a step.
+    new IntersectionObserver(([e]) => (inView = e.isIntersecting), { threshold: .4 }).observe(document.querySelector(".setup"));
+    let rounds = 0;
+    const timer = setInterval(() => {
+      if (touched || rounds >= items.length - 1) return clearInterval(timer);
+      if (!held && inView && !document.hidden) { show((cur + 1) % items.length); rounds++; }
+    }, 3600);
   }
 })();
 </script>
@@ -1055,7 +1102,7 @@ function render() {
   const ok = allows(mode, list(senders.value), list(words.value), f, b);
   const code = findCode(b);
   const shown = codeLine.checked ? code : null;
-  const key = [ok, f, b, shown].join("\u0000");
+  const key = [ok, f, b, shown, mode, senders.value, words.value].join("\u0000");
   if (key === last) return;
   last = key;
 
@@ -1111,7 +1158,8 @@ render();
       const res = await fetch("https://api.github.com/repos/JamilIrshad/hop/releases/latest", { headers: { Accept: "application/vnd.github+json" } });
       if (!res.ok) return;
       const j = await res.json();
-      const apk = (j.assets || []).find((a) => a.name.endsWith(".apk"));
+      const assets = j.assets || [];
+      const apk = assets.find((a) => a.name === "Hop.apk") || assets.find((a) => a.name.endsWith(".apk"));
       if (!apk) return;
       r = { version: j.tag_name.replace(/^v/, ""), size: apk.size, url: apk.browser_download_url, notes: j.html_url };
       try { sessionStorage.setItem(KEY, JSON.stringify(r)); } catch {}
@@ -1121,6 +1169,9 @@ render();
   document.querySelectorAll('[data-release="version"]').forEach((el) => (el.textContent = r.version));
   document.querySelectorAll('[data-release="size"]').forEach((el) => (el.textContent = mb));
   document.querySelectorAll('[data-release="notes"]').forEach((el) => (el.href = r.notes));
+  document.querySelectorAll("[data-release-for]").forEach((el) => {
+    if (el.dataset.releaseFor !== r.version) el.firstChild.textContent = "New in " + r.version + ": see what changed in the ";
+  });
   const dl = document.getElementById("downloadLink");
   if (dl && /^https:\/\/github\.com\//.test(r.url)) dl.href = r.url;
 })();
