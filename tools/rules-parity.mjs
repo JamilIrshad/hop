@@ -6,7 +6,7 @@ import { findCode, senderMatches, allows, compose } from "../site/assets/rules.j
 
 const file = fileURLToPath(new URL("../app/src/test/resources/rules-cases.tsv", import.meta.url));
 const list = (s) => (s === "" ? [] : s.split("|"));
-const lines = readFileSync(file, "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"));
+const lines = readFileSync(file, "utf8").split(/\r?\n/).filter((l) => l.trim() && !l.startsWith("#"));
 let failed = 0;
 for (const line of lines) {
   const f = line.split("\t");
